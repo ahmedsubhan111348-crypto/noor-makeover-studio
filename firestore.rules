@@ -1,0 +1,354 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 1. Global Safety Net — Default Deny Everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    function isBootstrapAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'ahmedsubhan111348@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrapAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidUrlOrEmpty(val, maxLen) {
+      return val is string
+        && val.size() <= maxLen
+        && (val == '' || val.matches('^https://.*') || val.matches('^/src/assets/images/[a-zA-Z0-9_.-]+$'));
+    }
+
+    function isValidRequiredUrl(val, maxLen) {
+      return val is string
+        && val.size() >= 5
+        && val.size() <= maxLen
+        && (val.matches('^https://.*') || val.matches('^/src/assets/images/[a-zA-Z0-9_.-]+$'));
+    }
+
+    // 3. Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+
+    function isValidUserProfile(data) {
+      let allowedKeys = [
+        'uid', 'fullName', 'email', 'phone', 'city',
+        'role', 'emailVerified', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && isValidId(data.uid)
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.phone is string && data.phone.size() <= 25 && (data.phone == '' || data.phone.matches('^\\+?[0-9 ()-]+$'))
+        && data.city is string && data.city.size() <= 80
+        && data.role is string && data.role == 'customer'
+        && data.emailVerified is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      let allowedKeys = [
+        'title', 'category', 'description', 'priceLabel', 'duration',
+        'imageUrl', 'featured', 'isActive', 'sortOrder', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 100
+        && data.category is string && data.category in ['MAKEUP', 'HAIR', 'SKINCARE', 'GROOMING', 'NAILS', 'OTHER']
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 500
+        && data.priceLabel is string && data.priceLabel.size() <= 60
+        && data.duration is string && data.duration.size() <= 40
+        && isValidUrlOrEmpty(data.imageUrl, 2000)
+        && data.featured is bool
+        && data.isActive is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      let allowedKeys = [
+        'title', 'category', 'caption', 'imageUrl', 'beforeImageUrl',
+        'isBeforeAfter', 'isDemo', 'isPublished', 'aspectRatio', 'sortOrder',
+        'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.category is string && data.category in ['Bridal', 'Makeup', 'Hairstyles', 'Interior', 'Transformations', 'Nails & Mehndi']
+        && data.caption is string && data.caption.size() <= 400
+        && isValidRequiredUrl(data.imageUrl, 2000)
+        && isValidUrlOrEmpty(data.beforeImageUrl, 2000)
+        && data.isBeforeAfter is bool
+        && data.isDemo is bool
+        && data.isPublished is bool
+        && data.aspectRatio is string && data.aspectRatio in ['portrait', 'landscape', 'square']
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      let allowedKeys = [
+        'clientName', 'serviceName', 'quote', 'rating',
+        'isDemo', 'isPublished', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 80
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && data.quote is string && data.quote.size() >= 10 && data.quote.size() <= 600
+        && data.rating is number && data.rating >= 1 && data.rating <= 5
+        && data.isDemo is bool
+        && data.isPublished is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSalonSettings(data) {
+      let allowedKeys = [
+        'brandName', 'tagline', 'whatsappNumber', 'whatsappLink',
+        'address', 'city', 'googleMapsEmbedUrl', 'googleMapsLink',
+        'businessHours', 'instagramUrl', 'facebookUrl',
+        'aboutHeading', 'aboutDescription', 'updatedAt'
+      ];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.brandName is string && data.brandName.size() >= 2 && data.brandName.size() <= 80
+        && data.tagline is string && data.tagline.size() <= 160
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 24 && data.whatsappNumber.matches('^\\+?[0-9 ]+$')
+        && isValidUrlOrEmpty(data.whatsappLink, 200)
+        && data.address is string && data.address.size() <= 240
+        && data.city is string && data.city.size() <= 80
+        && isValidUrlOrEmpty(data.googleMapsEmbedUrl, 1000)
+        && isValidUrlOrEmpty(data.googleMapsLink, 500)
+        && data.businessHours is string && data.businessHours.size() <= 400
+        && isValidUrlOrEmpty(data.instagramUrl, 300)
+        && isValidUrlOrEmpty(data.facebookUrl, 300)
+        && data.aboutHeading is string && data.aboutHeading.size() <= 140
+        && data.aboutDescription is string && data.aboutDescription.size() <= 1000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      let requiredKeys = [
+        'clientName', 'phone', 'serviceName', 'preferredDate',
+        'preferredTime', 'notes', 'status', 'source', 'createdAt', 'updatedAt'
+      ];
+      let allowedKeys = [
+        'userId', 'clientName', 'phone', 'serviceName', 'preferredDate',
+        'preferredTime', 'notes', 'status', 'source', 'createdAt', 'updatedAt'
+      ];
+      return data.keys().hasAll(requiredKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && (!('userId' in data) || isValidId(data.userId))
+        && data.clientName is string && data.clientName.size() >= 2 && data.clientName.size() <= 80
+        && data.phone is string && data.phone.size() >= 7 && data.phone.size() <= 25 && data.phone.matches('^\\+?[0-9 ()-]+$')
+        && data.serviceName is string && data.serviceName.size() >= 2 && data.serviceName.size() <= 100
+        && data.preferredDate is string && data.preferredDate.size() <= 30
+        && data.preferredTime is string && data.preferredTime.size() <= 30
+        && data.notes is string && data.notes.size() <= 500
+        && data.status is string && data.status in ['new', 'contacted', 'confirmed', 'completed', 'cancelled']
+        && data.source is string && data.source in ['website', 'whatsapp']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      let allowedKeys = ['email', 'role', 'createdAt'];
+      return data.keys().hasAll(allowedKeys)
+        && data.keys().hasOnly(allowedKeys)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 120
+        && data.role is string && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Match Blocks (Mandatory Verified Auth Everywhere)
+
+    match /users/{uid} {
+      // Strict PII Isolation: only the owner or verified admin can read a profile.
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isBootstrapAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(uid)
+        && request.auth.uid == uid
+        && isValidUserProfile(incoming())
+        && incoming().uid == uid
+        && incoming().email == request.auth.token.email
+        && incoming().role == 'customer'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidUserProfile(incoming())
+        && isVerifiedUser()
+        && isValidId(uid)
+        && request.auth.uid == uid
+        && incoming().uid == existing().uid
+        && incoming().email == existing().email
+        && incoming().role == 'customer'
+        && incoming().role == existing().role
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'fullName', 'phone', 'city', 'emailVerified', 'updatedAt'
+        ]);
+      allow delete: if isValidId(uid) && (isOwner(uid) || isBootstrapAdmin());
+    }
+
+    match /services/{serviceId} {
+      allow get: if isVerifiedUser() && isValidId(serviceId) && (existing().isActive == true || isAdmin());
+      allow list: if isVerifiedUser() && (existing().isActive == true || isBootstrapAdmin());
+      allow create: if isValidId(serviceId)
+        && isVerifiedUser()
+        && isValidService(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidService(incoming())
+        && isValidId(serviceId)
+        && isVerifiedUser()
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'description', 'priceLabel', 'duration',
+          'imageUrl', 'featured', 'isActive', 'sortOrder', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isValidId(serviceId) && isVerifiedUser() && isAdmin();
+    }
+
+    match /gallery/{itemId} {
+      allow get: if isVerifiedUser() && isValidId(itemId) && (existing().isPublished == true || isAdmin());
+      allow list: if isVerifiedUser() && (existing().isPublished == true || isBootstrapAdmin());
+      allow create: if isValidId(itemId)
+        && isVerifiedUser()
+        && isValidGalleryItem(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidGalleryItem(incoming())
+        && isValidId(itemId)
+        && isVerifiedUser()
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'caption', 'imageUrl', 'beforeImageUrl',
+          'isBeforeAfter', 'isDemo', 'isPublished', 'aspectRatio', 'sortOrder', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isValidId(itemId) && isVerifiedUser() && isAdmin();
+    }
+
+    match /testimonials/{reviewId} {
+      allow get: if isVerifiedUser() && isValidId(reviewId) && (existing().isPublished == true || isAdmin());
+      allow list: if isVerifiedUser() && (existing().isPublished == true || isBootstrapAdmin());
+      allow create: if isValidId(reviewId)
+        && isVerifiedUser()
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidTestimonial(incoming())
+        && isValidId(reviewId)
+        && isVerifiedUser()
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'serviceName', 'quote', 'rating',
+          'isDemo', 'isPublished', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if isValidId(reviewId) && isVerifiedUser() && isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow get: if isVerifiedUser() && docId == 'salon';
+      allow list: if false;
+      allow create: if docId == 'salon'
+        && isVerifiedUser()
+        && isValidSalonSettings(incoming())
+        && incoming().updatedAt == request.time
+        && isAdmin();
+      allow update: if isValidSalonSettings(incoming())
+        && docId == 'salon'
+        && isVerifiedUser()
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brandName', 'tagline', 'whatsappNumber', 'whatsappLink',
+          'address', 'city', 'googleMapsEmbedUrl', 'googleMapsLink',
+          'businessHours', 'instagramUrl', 'facebookUrl',
+          'aboutHeading', 'aboutDescription', 'updatedAt'
+        ])
+        && isAdmin();
+      allow delete: if false;
+    }
+
+    match /inquiries/{inquiryId} {
+      // Strict PII Isolation: owners can read only their own inquiries; verified admins can read all.
+      allow get: if isVerifiedUser()
+        && isValidId(inquiryId)
+        && (('userId' in existing() && existing().userId == request.auth.uid) || isAdmin());
+      allow list: if isVerifiedUser()
+        && (isBootstrapAdmin() || existing().userId == request.auth.uid);
+      // Only verified authenticated members may submit inquiries, bound to their own UID.
+      allow create: if isVerifiedUser()
+        && isValidId(inquiryId)
+        && isValidInquiry(incoming())
+        && 'userId' in incoming()
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidInquiry(incoming())
+        && isValidId(inquiryId)
+        && isVerifiedUser()
+        && incoming().createdAt == existing().createdAt
+        && (!('userId' in existing()) || incoming().userId == existing().userId)
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'updatedAt'])
+        && isAdmin();
+      allow delete: if isValidId(inquiryId) && isVerifiedUser() && isAdmin();
+    }
+
+    match /admins/{uid} {
+      // Separate Admin Registry — customers can never create, edit, or list admins.
+      allow get: if isValidId(uid) && isVerifiedUser() && (request.auth.uid == uid || isBootstrapAdmin());
+      allow list: if isBootstrapAdmin();
+      allow create: if isValidId(uid)
+        && isBootstrapAdmin()
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidId(uid) && isBootstrapAdmin();
+    }
+  }
+}

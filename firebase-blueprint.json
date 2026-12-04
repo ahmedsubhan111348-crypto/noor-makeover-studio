@@ -1,0 +1,482 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer account profile keyed by Firebase Auth UID. Admin roles are NEVER stored here.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Immutable Firebase Auth UID matching the document ID"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Display full name of the account holder"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120,
+          "description": "Verified account email address"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 25,
+          "pattern": "^$|^\\+?[0-9 \\-()]+$",
+          "description": "Optional WhatsApp or mobile number for faster booking"
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "Optional city in Pakistan"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer"],
+          "description": "Locked standard role; admin authorization lives exclusively in /admins/{uid}"
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Mirror of Firebase Auth email verification status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of account profile creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last profile update"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phone",
+        "city",
+        "role",
+        "emailVerified",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "A beauty salon service offered at Noor Makeover Studio with admin-editable pricing.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Display name of the salon service"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["MAKEUP", "HAIR", "SKINCARE", "GROOMING", "NAILS", "OTHER"],
+          "description": "Service category key"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500,
+          "description": "Concise luxury description of the service"
+        },
+        "priceLabel": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Editable price label (empty means Price on inquiry)"
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional estimated service duration"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional image URL for the service"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether highlighted as a signature service"
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Whether visible to verified signed-in members"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display sort ordering within category"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "description",
+        "priceLabel",
+        "duration",
+        "imageUrl",
+        "featured",
+        "isActive",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "A photograph or transformation showcase entry in the Noor Makeover Studio gallery.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Title of the look or studio view"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Bridal", "Makeup", "Hairstyles", "Interior", "Transformations", "Nails & Mehndi"],
+          "description": "Gallery filter category"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Editorial caption describing the artistry"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000,
+          "description": "Primary image URL (or After image for transformations)"
+        },
+        "beforeImageUrl": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Optional Before image URL for before-and-after comparisons"
+        },
+        "isBeforeAfter": {
+          "type": "boolean",
+          "description": "Whether item renders as an interactive comparison"
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Marks showcase photography that can be replaced with real salon photos"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible in the member gallery"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["portrait", "landscape", "square"],
+          "description": "Preferred grid framing"
+        },
+        "sortOrder": {
+          "type": "number",
+          "description": "Display order in gallery grid"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "caption",
+        "imageUrl",
+        "beforeImageUrl",
+        "isBeforeAfter",
+        "isDemo",
+        "isPublished",
+        "aspectRatio",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "A client review displayed in the testimonials section.",
+      "type": "object",
+      "properties": {
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Reviewer name"
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Service experienced"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 600,
+          "description": "Review text"
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating from 1 to 5"
+        },
+        "isDemo": {
+          "type": "boolean",
+          "description": "Clearly marks placeholder demo content until real reviews replace it"
+        },
+        "isPublished": {
+          "type": "boolean",
+          "description": "Whether visible to signed-in members"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": [
+        "clientName",
+        "serviceName",
+        "quote",
+        "rating",
+        "isDemo",
+        "isPublished",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SalonSettings": {
+      "title": "SalonSettings",
+      "description": "Singleton editable business profile, hours, address, maps, and social links.",
+      "type": "object",
+      "properties": {
+        "brandName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 24,
+          "pattern": "^\\+?[0-9 ]+$"
+        },
+        "whatsappLink": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "googleMapsEmbedUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "googleMapsLink": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "businessHours": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "aboutHeading": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "aboutDescription": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "brandName",
+        "tagline",
+        "whatsappNumber",
+        "whatsappLink",
+        "address",
+        "city",
+        "googleMapsEmbedUrl",
+        "googleMapsLink",
+        "businessHours",
+        "instagramUrl",
+        "facebookUrl",
+        "aboutHeading",
+        "aboutDescription",
+        "updatedAt"
+      ]
+    },
+    "AppointmentInquiry": {
+      "title": "AppointmentInquiry",
+      "description": "Private customer appointment inquiry scoped to its submitting userId and verified admins.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Firebase Auth UID of the customer who submitted the inquiry"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25,
+          "pattern": "^\\+?[0-9 \\-()]+$"
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "preferredDate": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "preferredTime": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "contacted", "confirmed", "completed", "cancelled"]
+        },
+        "source": {
+          "type": "string",
+          "enum": ["website", "whatsapp"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "clientName",
+        "phone",
+        "serviceName",
+        "preferredDate",
+        "preferredTime",
+        "notes",
+        "status",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted admin role mapping document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profiles with locked customer role. Strictly owner/admin read and owner-only create/update."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Salon services catalog. Readable only by email-verified authenticated members when active; admin-only writes."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Luxury gallery images and transformations. Readable only by email-verified authenticated members when published; admin-only writes."
+    },
+    "/testimonials/{reviewId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Customer reviews and demo placeholders. Readable only by email-verified authenticated members when published; admin-only writes."
+    },
+    "/settings/{docId}": {
+      "schema": { "$ref": "#/entities/SalonSettings" },
+      "description": "Salon configuration singleton at /settings/salon. Readable only by email-verified authenticated members; admin-only writes."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/AppointmentInquiry" },
+      "description": "Customer appointment inquiries containing PII. Owner-scoped create/read for verified members; full admin management."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Separate admin role registry. Readable by self/admin; writable only by verified bootstrap owner."
+    }
+  }
+}

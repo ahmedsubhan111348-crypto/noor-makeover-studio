@@ -1,0 +1,8 @@
+{
+  "name": "Noor Makeover Studio",
+  "description": "Luxury women's beauty salon in Pakistan offering bridal makeup, soft glam, hair styling, skincare, nails, and mehndi artistry. Book via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

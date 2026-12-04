@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Clash Display", "Manrope", system-ui, -apple-system, sans-serif;
+  --font-subheading: "Manrope", "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FFF7F4;
+  --color-blush-bg: #FCE1E8;
+  --color-blush: #F5A2BC;
+  --color-rose: #E83E75;
+  --color-coral: #F16B55;
+  --color-champagne: #E9BFA2;
+  --color-plum: #391725;
+  --color-plum-body: #5C3847;
+  --color-plum-muted: #825A6A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFF7F4;
+    color: #391725;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFF7F4;
+    color: #5C3847;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-display);
+    color: #391725;
+    font-weight: 700;
+    letter-spacing: -0.024em;
+    text-wrap: balance;
+    font-style: normal;
+    font-synthesis-style: none;
+  }
+
+  .font-display,
+  .font-display * {
+    font-style: normal;
+    font-synthesis-style: none;
+  }
+
+  /* Optical ExtraBold richness for hero & major Clash Display titles */
+  .heading-extrabold {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    -webkit-text-stroke: 0.35px currentColor;
+  }
+
+  h4, h5, h6, .font-subheading {
+    font-family: var(--font-subheading);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #E83E75;
+    outline-offset: 3px;
+  }
+}
+
+/* Signature Glossy Pink-to-Coral Luxury Gradients */
+.noor-gradient-bg {
+  background: linear-gradient(135deg, #E83E75 0%, #EC5167 52%, #F16B55 100%);
+}
+
+.noor-gradient-text {
+  background: linear-gradient(115deg, #E83E75 0%, #EB4D69 48%, #F16B55 100%);
+  background-size: 180% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0px transparent;
+  animation: noorTextShimmer 9s ease-in-out infinite;
+}
+
+.noor-gradient-line {
+  background: linear-gradient(90deg, transparent 0%, #E9BFA2 18%, #E83E75 50%, #F16B55 75%, #E9BFA2 88%, transparent 100%);
+}
+
+.noor-champagne-line {
+  background: linear-gradient(90deg, #E9BFA2 0%, #F5A2BC 55%, #E9BFA2 100%);
+}
+
+/* Bright Luminous Luxury Glassmorphism Cards */
+.noor-glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 249, 246, 0.72) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(245, 162, 188, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 14px 36px -22px rgba(57, 23, 37, 0.14),
+    0 4px 14px -8px rgba(232, 62, 117, 0.08);
+}
+
+.noor-glass-soft {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(252, 225, 232, 0.36) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(233, 191, 162, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 12px 32px -20px rgba(57, 23, 37, 0.12);
+}
+
+.noor-glass-hover {
+  position: relative;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.noor-glass-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(232, 62, 117, 0.52);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.98),
+    0 24px 48px -20px rgba(232, 62, 117, 0.22),
+    0 10px 24px -12px rgba(241, 107, 85, 0.14);
+}
+
+/* Squircle Icon Containers with Smooth Specular Glass Shine */
+.noor-icon-squircle {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30%;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 225, 232, 0.72) 100%);
+  border: 1px solid rgba(245, 162, 188, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.98),
+    inset 0 -1px 2px rgba(232, 62, 117, 0.1),
+    0 10px 22px -12px rgba(57, 23, 37, 0.22),
+    0 3px 8px -4px rgba(232, 62, 117, 0.14);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    box-shadow 240ms ease;
+}
+
+.noor-icon-squircle-accent {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30%;
+  background: linear-gradient(140deg, #E83E75 0%, #EE5366 52%, #F16B55 100%);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 3px rgba(130, 14, 54, 0.24),
+    0 14px 30px -10px rgba(232, 62, 117, 0.55),
+    0 4px 12px -4px rgba(241, 107, 85, 0.35);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms ease,
+    filter 180ms ease;
+}
+
+.noor-icon-squircle::before,
+.noor-icon-squircle-accent::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 46% 0;
+  border-radius: 0 0 55% 55% / 0 0 28% 28%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.noor-icon-squircle-accent::before {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.04) 100%);
+}
+
+.noor-icon-squircle::after,
+.noor-icon-squircle-accent::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -140%;
+  width: 80%;
+  height: 160%;
+  background: linear-gradient(
+    112deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.68) 50%,
+    transparent 85%
+  );
+  transform: rotate(18deg);
+  animation: noorGlassGlide 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.noor-icon-squircle > *,
+.noor-icon-squircle-accent > * {
+  position: relative;
+  z-index: 3;
+}
+
+.noor-icon-squircle:hover {
+  transform: translateY(-1.5px) scale(1.03);
+  border-color: rgba(232, 62, 117, 0.65);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 1),
+    0 14px 26px -12px rgba(232, 62, 117, 0.34);
+}
+
+.noor-icon-squircle-accent:hover {
+  transform: translateY(-2px) scale(1.04);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.68),
+    0 18px 36px -10px rgba(232, 62, 117, 0.66),
+    0 6px 16px -4px rgba(241, 107, 85, 0.42);
+}
+
+.noor-icon-squircle:hover::after,
+.noor-icon-squircle-accent:hover::after {
+  left: 160%;
+  transition: left 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none;
+}
+
+@supports (corner-shape: squircle) {
+  .noor-icon-squircle,
+  .noor-icon-squircle-accent {
+    border-radius: 36%;
+    corner-shape: squircle;
+  }
+}
+
+@keyframes noorGlassGlide {
+  0%, 72% {
+    left: -140%;
+    opacity: 0;
+  }
+  78% {
+    opacity: 0.9;
+  }
+  96% {
+    left: 165%;
+    opacity: 0.85;
+  }
+  100% {
+    left: 170%;
+    opacity: 0;
+  }
+}
+
+/* Glossy Pink-to-Coral Gradient CTA Button */
+.noor-cta-primary {
+  position: relative;
+  overflow: hidden;
+  font-family: var(--font-subheading);
+  font-weight: 700;
+  background: linear-gradient(135deg, #E83E75 0%, #EE5366 52%, #F16B55 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.48),
+    inset 0 -1px 2px rgba(138, 18, 59, 0.18),
+    0 14px 32px -10px rgba(232, 62, 117, 0.52),
+    0 4px 12px -4px rgba(241, 107, 85, 0.32);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.noor-cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.noor-cta-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 28%, rgba(255, 255, 255, 0.38) 50%, transparent 72%);
+  transform: translateX(-125%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.noor-cta-primary:hover::after {
+  transform: translateX(125%);
+}
+
+.noor-cta-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.56),
+    0 20px 42px -10px rgba(232, 62, 117, 0.62),
+    0 8px 20px -6px rgba(241, 107, 85, 0.4);
+  filter: brightness(1.03);
+}
+
+.noor-cta-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Secondary Light Luxury Glossy Button */
+.noor-cta-secondary {
+  font-family: var(--font-subheading);
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.82);
+  color: #391725;
+  border: 1px solid rgba(232, 62, 117, 0.28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 26px -16px rgba(57, 23, 37, 0.18);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.noor-cta-secondary:hover {
+  transform: translateY(-1px);
+  background: #FFFFFF;
+  border-color: #E83E75;
+  box-shadow: 0 14px 32px -14px rgba(232, 62, 117, 0.25);
+}
+
+/* Nav link animated gradient underline */
+.noor-nav-link {
+  position: relative;
+  font-family: var(--font-subheading);
+}
+
+.noor-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background: linear-gradient(90deg, #E83E75, #F16B55);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.noor-nav-link:hover::after,
+.noor-nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@keyframes noorTextShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes noorFloatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(10px, -14px, 0) scale(1.03); }
+}
+
+@keyframes noorFloatAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-12px, 12px, 0) scale(0.98); }
+}
+
+.animate-float-slow {
+  animation: noorFloatSlow 12s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: noorFloatAlt 15s ease-in-out infinite;
+}
+
+/* Refined Light Luxury Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF7F4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F5A2BC;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #E83E75, #F16B55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
