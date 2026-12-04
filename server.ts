@@ -216,10 +216,12 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
-  // Minimal safe headers (no X-Frame-Options so AI Studio preview iframe works)
+  // Minimal safe headers (no X-Frame-Options so AI Studio preview iframe works;
+  // allow-popups ensures Firebase Google signInWithPopup communicates cleanly on public URLs)
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
     next();
   });
 

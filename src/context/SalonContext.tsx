@@ -66,6 +66,7 @@ export interface AuthActionResult {
   ok: boolean;
   error?: string;
   isProviderDisabled?: boolean;
+  isUnauthorizedDomain?: boolean;
   needsVerification?: boolean;
 }
 
@@ -108,6 +109,7 @@ interface SalonContextValue {
   hasPasswordProvider: boolean;
   authError: string | null;
   authProviderDisabled: boolean;
+  authUnauthorizedDomain: boolean;
   sessionNotice: string | null;
   clearAuthError: () => void;
   clearSessionNotice: () => void;
@@ -170,6 +172,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
   const [adminPortalMode, setAdminPortalMode] = useState<AdminPortalMode>('loading');
   const [authError, setAuthError] = useState<string | null>(null);
   const [authProviderDisabled, setAuthProviderDisabled] = useState(false);
+  const [authUnauthorizedDomain, setAuthUnauthorizedDomain] = useState(false);
   const [sessionNotice, setSessionNotice] = useState<string | null>(null);
 
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
@@ -696,6 +699,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
   const clearAuthError = useCallback(() => {
     setAuthError(null);
     setAuthProviderDisabled(false);
+    setAuthUnauthorizedDomain(false);
   }, []);
 
   const clearSessionNotice = useCallback(() => {
@@ -706,6 +710,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
     async (email: string, password: string): Promise<AuthActionResult> => {
       setAuthError(null);
       setAuthProviderDisabled(false);
+      setAuthUnauthorizedDomain(false);
       setSessionNotice(null);
       const cleanEmail = email.trim().toLowerCase();
       if (!cleanEmail || !password) {
@@ -742,6 +747,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
     ): Promise<AuthActionResult> => {
       setAuthError(null);
       setAuthProviderDisabled(false);
+      setAuthUnauthorizedDomain(false);
       setSessionNotice(null);
 
       const cleanName = fullName.trim().slice(0, FIELD_LIMITS.user.fullNameMax);
@@ -784,18 +790,22 @@ export function SalonProvider({ children }: { children: ReactNode }) {
   const loginWithGoogle = useCallback(async (): Promise<AuthActionResult> => {
     setAuthError(null);
     setAuthProviderDisabled(false);
+    setAuthUnauthorizedDomain(false);
     setSessionNotice(null);
     try {
       await signInWithPopup(auth, googleProvider);
       return { ok: true };
     } catch (err) {
       const mapped = mapAuthErrorMessage(err);
+      console.error('[Auth] Google sign-in error:', mapped.code || 'unknown', err);
       setAuthError(mapped.message);
       setAuthProviderDisabled(Boolean(mapped.isProviderDisabled));
+      setAuthUnauthorizedDomain(Boolean(mapped.isUnauthorizedDomain));
       return {
         ok: false,
         error: mapped.message,
         isProviderDisabled: mapped.isProviderDisabled,
+        isUnauthorizedDomain: mapped.isUnauthorizedDomain,
       };
     }
   }, []);
@@ -917,6 +927,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
     async (notice?: string) => {
       setAuthError(null);
       setAuthProviderDisabled(false);
+      setAuthUnauthorizedDomain(false);
       const tokenToRevoke = adminPortalSession?.token;
       setAdminPortalSession(null);
       if (tokenToRevoke) {
@@ -1021,6 +1032,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
       hasPasswordProvider,
       authError,
       authProviderDisabled,
+      authUnauthorizedDomain,
       sessionNotice,
       clearAuthError,
       clearSessionNotice,
@@ -1064,6 +1076,7 @@ export function SalonProvider({ children }: { children: ReactNode }) {
     hasPasswordProvider,
     authError,
     authProviderDisabled,
+    authUnauthorizedDomain,
     sessionNotice,
     clearAuthError,
     clearSessionNotice,

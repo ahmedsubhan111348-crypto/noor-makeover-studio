@@ -5,9 +5,10 @@ import { buildGeneralWhatsAppUrl } from '../lib/whatsapp';
 interface FooterProps {
   onOpenAdmin: () => void;
   onReplayIntro: () => void;
+  onOpenCookieSettings: () => void;
 }
 
-export function Footer({ onOpenAdmin, onReplayIntro }: FooterProps) {
+export function Footer({ onOpenAdmin, onReplayIntro, onOpenCookieSettings }: FooterProps) {
   const { settings, isAdmin } = useSalon();
   const whatsappUrl = buildGeneralWhatsAppUrl(
     settings.whatsappLink || settings.whatsappNumber,
@@ -141,10 +142,20 @@ export function Footer({ onOpenAdmin, onReplayIntro }: FooterProps) {
           <p>
             © {year} {settings.brandName || 'Noor Makeover Studio'}. All rights reserved.
           </p>
-          <p className="font-subheading font-semibold">
-            {settings.city.trim() ? `${settings.city.trim()}, Pakistan` : 'Pakistan'} · By
-            Appointment
-          </p>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-subheading font-semibold">
+            <button
+              type="button"
+              onClick={onOpenCookieSettings}
+              className="text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Cookie Settings
+            </button>
+            <span aria-hidden="true">·</span>
+            <span>
+              {settings.city.trim() ? `${settings.city.trim()}, Pakistan` : 'Pakistan'} · By
+              Appointment
+            </span>
+          </div>
         </div>
       </div>
     </footer>

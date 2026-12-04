@@ -32,6 +32,7 @@ type AuthMode = 'login' | 'signup' | 'forgot' | 'action-reset' | 'action-verify'
 interface AuthGateProps {
   initialAdminMode?: boolean;
   onAdminModeChange?: (isAdminMode: boolean) => void;
+  onOpenCookieSettings?: () => void;
 }
 
 function GoogleMark() {
@@ -83,6 +84,7 @@ function getPasswordStrength(password: string): {
 export function AuthGate({
   initialAdminMode = false,
   onAdminModeChange,
+  onOpenCookieSettings,
 }: AuthGateProps) {
   const {
     user,
@@ -90,6 +92,7 @@ export function AuthGate({
     adminPortalMode,
     authError,
     authProviderDisabled,
+    authUnauthorizedDomain,
     sessionNotice,
     clearAuthError,
     clearSessionNotice,
@@ -122,6 +125,7 @@ export function AuthGate({
   // Feedback & busy states
   const [busy, setBusy] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [copiedDomain, setCopiedDomain] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [resetSentTo, setResetSentTo] = useState<string | null>(null);
@@ -407,8 +411,10 @@ export function AuthGate({
   };
 
   const handleGoogleSignIn = async () => {
+    if (googleBusy) return;
     setLocalError(null);
     setInfoMessage(null);
+    setCopiedDomain(false);
     setGoogleBusy(true);
     try {
       const res = await loginWithGoogle();
@@ -417,6 +423,17 @@ export function AuthGate({
       }
     } finally {
       setGoogleBusy(false);
+    }
+  };
+
+  const handleCopyHostname = async () => {
+    if (typeof window === 'undefined' || !window.location.hostname) return;
+    try {
+      await navigator.clipboard.writeText(window.location.hostname);
+      setCopiedDomain(true);
+      window.setTimeout(() => setCopiedDomain(false), 2500);
+    } catch {
+      // Ignore clipboard denials in restricted frames
     }
   };
 
@@ -651,6 +668,35 @@ export function AuthGate({
                     <span>Open Firebase Sign-in Providers Console</span>
                     <ExternalLink className="h-3 w-3" />
                   </a>
+                )}
+                {authUnauthorizedDomain && (
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() => void handleCopyHostname()}
+                      className="font-subheading font-bold text-[#391725] bg-white/90 border border-[#F5A2BC] rounded-md px-2.5 py-1 hover:border-[#E83E75] cursor-pointer"
+                    >
+                      {copiedDomain ? 'Domain Copied!' : `Copy ${window.location.hostname}`}
+                    </button>
+                    <a
+                      href={firebaseProjectInfo.authorizedDomainsConsoleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-subheading font-bold text-[#E83E75] underline underline-offset-4 hover:text-[#391725]"
+                    >
+                      <span>Authorized Domains</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                    <a
+                      href={firebaseProjectInfo.oauthAudienceConsoleUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-subheading font-bold text-[#E83E75] underline underline-offset-4 hover:text-[#391725]"
+                    >
+                      <span>Publish OAuth App</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </a>
+                  </div>
                 )}
               </div>
             )}
@@ -1411,10 +1457,24 @@ export function AuthGate({
                     </span>
                   </button>
 
-                  {/* Admin Portal Link */}
-                  {!adminMode && (
-                    <div className="pt-2 border-t border-[#F5A2BC]/35 flex items-center justify-between text-[11px] text-[#825A6A]">
+                  {/* Footer Utilities: Cookie Settings & Admin Portal */}
+                  <div className="pt-2 border-t border-[#F5A2BC]/35 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#825A6A]">
+                    <div className="flex items-center gap-2">
                       <span>Protected by Firebase Auth</span>
+                      {onOpenCookieSettings && (
+                        <>
+                          <span aria-hidden="true">·</span>
+                          <button
+                            type="button"
+                            onClick={onOpenCookieSettings}
+                            className="font-subheading font-semibold text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline cursor-pointer transition-colors"
+                          >
+                            Cookie Settings
+                          </button>
+                        </>
+                      )}
+                    </div>
+                    {!adminMode && (
                       <button
                         type="button"
                         onClick={toggleAdminPortal}
@@ -1423,8 +1483,8 @@ export function AuthGate({
                         <ShieldCheck className="h-3.5 w-3.5 text-[#E83E75]" />
                         <span>Admin Portal</span>
                       </button>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>

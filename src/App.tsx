@@ -13,6 +13,7 @@ import { AuthGate } from './components/AuthGate';
 import { BookingModal } from './components/BookingModal';
 import { CinematicIntro } from './components/CinematicIntro';
 import { ContactSection } from './components/ContactSection';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
@@ -46,6 +47,7 @@ function SalonAppShell() {
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingService, setBookingService] = useState<string | undefined>(undefined);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const prevAuthenticatedRef = useRef<boolean>(false);
 
   // Mandatory route & history protection across hashchange and browser Back/Forward
@@ -233,6 +235,16 @@ function SalonAppShell() {
     );
   }
 
+  const cookieBanner = (
+    <CookieConsentBanner
+      preferencesOpen={cookiePrefsOpen}
+      onOpenPreferences={() => setCookiePrefsOpen(true)}
+      onClosePreferences={() => setCookiePrefsOpen(false)}
+      suppressed={isAuthenticated && viewMode === 'site' && showIntro}
+      brandName={settings.brandName || 'Noor Makeover Studio'}
+    />
+  );
+
   // 2. Mandatory Authentication Gate — zero main website DOM rendered before verified login
   if (!isAuthenticated) {
     return (
@@ -241,14 +253,21 @@ function SalonAppShell() {
         <AuthGate
           initialAdminMode={adminIntent}
           onAdminModeChange={handleAdminModeChange}
+          onOpenCookieSettings={() => setCookiePrefsOpen(true)}
         />
+        {cookieBanner}
       </>
     );
   }
 
   // 3. Dedicated Admin Studio (independently guarded by Firestore RBAC + AdminDashboard gate)
   if (viewMode === 'admin') {
-    return <AdminDashboard onBackToSite={handleBackToSite} />;
+    return (
+      <>
+        <AdminDashboard onBackToSite={handleBackToSite} />
+        {cookieBanner}
+      </>
+    );
   }
 
   // 4. Full Main Website (accessible ONLY to authenticated, email-verified accounts)
@@ -286,7 +305,11 @@ function SalonAppShell() {
         />
       </main>
 
-      <Footer onOpenAdmin={handleOpenAdmin} onReplayIntro={handleReplayIntro} />
+      <Footer
+        onOpenAdmin={handleOpenAdmin}
+        onReplayIntro={handleReplayIntro}
+        onOpenCookieSettings={() => setCookiePrefsOpen(true)}
+      />
 
       <FloatingWhatsApp />
 
@@ -302,6 +325,8 @@ function SalonAppShell() {
         onOpenAdmin={handleOpenAdmin}
         onLogout={handleLogout}
       />
+
+      {cookieBanner}
     </div>
   );
 }
