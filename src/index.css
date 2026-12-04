@@ -23,6 +23,9 @@
     color: #391725;
     font-family: var(--font-sans);
     overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(232, 62, 117, 0.14);
   }
 
   body {
@@ -30,6 +33,34 @@
     color: #5C3847;
     font-family: var(--font-sans);
     overflow-x: clip;
+    overscroll-behavior-x: none;
+  }
+
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  [role="switch"] {
+    touch-action: manipulation;
+  }
+
+  section[id] {
+    scroll-margin-top: 72px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+  }
+
+  /* Prevent iOS Safari automatic viewport zoom when focusing inputs under 16px */
+  @media (max-width: 767px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
   }
 
   h1, h2, h3, .font-editorial {
@@ -397,6 +428,35 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #E83E75, #F16B55);
+}
+
+/* Smooth hidden scrollbars for mobile horizontal tab scrollers */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Disable sticky hover lifts on touch devices and add crisp tap feedback */
+@media (hover: none) and (pointer: coarse) {
+  .noor-glass-hover:hover,
+  .noor-icon-squircle:hover,
+  .noor-icon-squircle-accent:hover,
+  .noor-cta-primary:hover,
+  .noor-cta-secondary:hover {
+    transform: none;
+  }
+
+  .noor-cta-primary:active,
+  .noor-cta-secondary:active,
+  .noor-icon-squircle:active,
+  .noor-icon-squircle-accent:active {
+    transform: scale(0.97);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

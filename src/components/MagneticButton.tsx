@@ -16,6 +16,7 @@ export function MagneticButton({
   const handleMove = (e: MouseEvent<HTMLDivElement>) => {
     const node = ref.current;
     if (!node) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rect = node.getBoundingClientRect();
     const relX = e.clientX - (rect.left + rect.width / 2);

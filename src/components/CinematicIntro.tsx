@@ -51,7 +51,7 @@ export function CinematicIntro({ visible, onComplete }: CinematicIntroProps) {
           animate={{ opacity: exiting ? 0 : 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-[#FFF7F4] px-6 select-none"
+          className="fixed inset-0 z-[100] h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#FFF7F4] px-5 select-none"
           role="dialog"
           aria-modal="true"
           aria-label="Noor Makeover Studio opening animation"
@@ -86,7 +86,7 @@ export function CinematicIntro({ visible, onComplete }: CinematicIntroProps) {
           <button
             type="button"
             onClick={handleSkip}
-            className="absolute top-6 right-6 sm:top-8 sm:right-10 min-h-[40px] px-4 py-2 font-subheading text-xs font-bold tracking-[0.14em] uppercase text-[#5C3847] hover:text-[#391725] bg-white/80 backdrop-blur-md border border-[#F5A2BC]/60 hover:border-[#E83E75] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-sm"
+            className="absolute top-[max(1.25rem,env(safe-area-inset-top))] right-4 sm:top-8 sm:right-10 min-h-[44px] px-4 py-2 font-subheading text-xs font-bold tracking-[0.14em] uppercase text-[#5C3847] hover:text-[#391725] bg-white/85 backdrop-blur-md border border-[#F5A2BC]/60 hover:border-[#E83E75] rounded-md transition-colors cursor-pointer whitespace-nowrap shadow-sm"
           >
             Skip Intro
           </button>
@@ -101,7 +101,7 @@ export function CinematicIntro({ visible, onComplete }: CinematicIntroProps) {
             />
 
             <h1
-              className="heading-extrabold flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1 text-[clamp(1.75rem,5.2vw,4.15rem)] tracking-[0.1em] leading-[1.08]"
+              className="heading-extrabold flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-6 gap-y-1 text-[clamp(1.55rem,7.2vw,4.15rem)] tracking-[0.08em] sm:tracking-[0.1em] leading-[1.08]"
               aria-label="NOOR MAKEOVER STUDIO"
             >
               {BRAND_WORDS.map((word, wIdx) => (

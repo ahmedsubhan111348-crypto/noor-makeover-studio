@@ -25,6 +25,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     const floatPhoto = floatPhotoRef.current;
     if (!section || !mainPhoto) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 767px)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.to(mainPhoto, {
@@ -63,7 +64,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative min-h-[92vh] lg:min-h-screen w-full overflow-hidden bg-[#FFF7F4] pt-28 pb-16 sm:pt-32 sm:pb-24 lg:py-28 flex items-center"
+      className="relative min-h-[100dvh] w-full overflow-hidden bg-[#FFF7F4] pt-24 pb-12 sm:pt-32 sm:pb-24 lg:py-28 flex items-center"
     >
       {/* Soft luminous blush pink & champagne ambient glows (zero harsh neon) */}
       <div
@@ -106,27 +107,27 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+      <div className="relative z-10 mx-auto w-full max-w-[1320px] px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-9 sm:gap-12 lg:gap-10 items-center">
           {/* Left Editorial Typography Column */}
           <div className="lg:col-span-6 xl:col-span-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="flex items-center gap-3 font-subheading text-xs sm:text-[13px] font-bold tracking-[0.16em] uppercase text-[#825A6A] mb-6"
+              className="flex items-center gap-2.5 sm:gap-3 font-subheading text-[11px] sm:text-[13px] font-bold tracking-[0.14em] sm:tracking-[0.16em] uppercase text-[#825A6A] mb-4 sm:mb-6"
             >
-              <span className="h-[1.5px] w-9 noor-gradient-bg" aria-hidden="true" />
-              <span>Noor Makeover Studio</span>
+              <span className="h-[1.5px] w-7 sm:w-9 noor-gradient-bg shrink-0" aria-hidden="true" />
+              <span className="truncate">Noor Makeover Studio</span>
               <span aria-hidden="true" className="text-[#E83E75]">·</span>
-              <span>Pakistan</span>
+              <span className="shrink-0">Pakistan</span>
             </motion.div>
 
             <motion.h1
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.78, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className="heading-extrabold text-[#391725] text-[clamp(2.9rem,5.8vw,5.4rem)] leading-[0.98] mb-7"
+              className="heading-extrabold text-[#391725] text-[clamp(2.45rem,11.2vw,5.4rem)] leading-[0.98] mb-5 sm:mb-7"
             >
               Beauty Is{' '}
               <span className="block noor-gradient-text pb-1">
@@ -138,7 +139,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-xl text-[15px] sm:text-base lg:text-[17px] leading-[1.75] text-[#5C3847] mb-10"
+              className="max-w-xl text-[15px] sm:text-base lg:text-[17px] leading-[1.7] sm:leading-[1.75] text-[#5C3847] mb-7 sm:mb-10"
             >
               Discover your beauty. Define your confidence. Experience the art of
               transformation at Noor Makeover Studio.
@@ -148,24 +149,24 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-4"
+              className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4"
             >
-              <MagneticButton>
+              <MagneticButton className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => onOpenBooking('Bridal Makeup')}
-                  className="noor-cta-primary min-h-[50px] px-7 py-3.5 text-xs sm:text-[13px] tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+                  className="noor-cta-primary w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 text-xs sm:text-[13px] tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Book Your Appointment</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" />
                 </button>
               </MagneticButton>
 
-              <MagneticButton strength={0.16}>
+              <MagneticButton strength={0.16} className="w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={scrollToServices}
-                  className="noor-cta-secondary min-h-[50px] px-7 py-3.5 text-xs sm:text-[13px] tracking-[0.09em] uppercase rounded-md inline-flex items-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
+                  className="noor-cta-secondary w-full sm:w-auto min-h-[50px] px-6 sm:px-7 py-3.5 text-xs sm:text-[13px] tracking-[0.09em] uppercase rounded-md inline-flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap shrink-0"
                 >
                   <span>Explore Our Services</span>
                 </button>
@@ -177,7 +178,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.85, delay: 0.42 }}
-              className="mt-12 pt-6 border-t border-[#E9BFA2]/60 flex flex-wrap items-center gap-x-4 gap-y-2 font-subheading text-xs font-bold text-[#6E4757]"
+              className="mt-8 sm:mt-12 pt-5 sm:pt-6 border-t border-[#E9BFA2]/60 flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1.5 font-subheading text-[11.5px] sm:text-xs font-bold text-[#6E4757]"
             >
               <span>Bridal &amp; Soft Glam</span>
               <span aria-hidden="true" className="text-[#E83E75]">·</span>
@@ -204,7 +205,7 @@ export function HeroSection({ onOpenBooking }: HeroSectionProps) {
                 initial={{ opacity: 0, y: 24, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-10 overflow-hidden bg-[#FCE1E8] border border-white shadow-[0_32px_70px_-28px_rgba(57,23,37,0.28)] aspect-[4/5] sm:ml-10 will-change-transform"
+                className="relative z-10 overflow-hidden rounded-xl sm:rounded-none bg-[#FCE1E8] border border-white shadow-[0_32px_70px_-28px_rgba(57,23,37,0.28)] aspect-[4/4.5] sm:aspect-[4/5] sm:ml-10 will-change-transform"
               >
                 {!heroImgFailed ? (
                   <img

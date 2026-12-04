@@ -131,13 +131,13 @@ export function Navbar({
   return (
     <>
       <header
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-all duration-300 ${
           scrolled
-            ? 'bg-[#FFF7F4]/88 backdrop-blur-xl border-b border-[#F5A2BC]/40 py-3 shadow-[0_10px_30px_-20px_rgba(57,23,37,0.16)]'
-            : 'bg-[#FFF7F4]/60 backdrop-blur-md py-4 sm:py-5 border-b border-transparent'
+            ? 'bg-[#FFF7F4]/92 backdrop-blur-xl border-b border-[#F5A2BC]/40 pb-2.5 pt-[calc(0.625rem+env(safe-area-inset-top))] sm:py-3 shadow-[0_10px_30px_-20px_rgba(57,23,37,0.16)]'
+            : 'bg-[#FFF7F4]/72 backdrop-blur-md pb-3 pt-[calc(0.75rem+env(safe-area-inset-top))] sm:py-4 lg:py-5 border-b border-transparent'
         }`}
       >
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 flex items-center justify-between gap-6">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 flex items-center justify-between gap-3 sm:gap-6">
           {/* Zone 1: Single text wordmark */}
           <a
             href="#home"
@@ -145,7 +145,7 @@ export function Navbar({
               e.preventDefault();
               handleNavClick('#home');
             }}
-            className="font-display text-lg sm:text-xl font-bold tracking-[-0.01em] text-[#391725] hover:text-[#E83E75] transition-colors whitespace-nowrap shrink-0"
+            className="font-display text-[17px] sm:text-xl font-bold tracking-[-0.01em] text-[#391725] hover:text-[#E83E75] transition-colors whitespace-nowrap truncate min-w-0"
           >
             {settings.brandName || 'Noor Makeover Studio'}
           </a>
@@ -299,7 +299,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 lg:hidden bg-[#FFF7F4]/98 backdrop-blur-2xl flex flex-col justify-between pt-24 pb-10 px-6 overflow-y-auto"
+            className="fixed inset-0 z-[45] h-[100dvh] lg:hidden bg-[#FFF7F4]/98 backdrop-blur-2xl flex flex-col justify-between pt-[calc(5.25rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] px-5 overflow-y-auto overflow-x-clip overscroll-contain"
           >
             <div
               aria-hidden="true"
@@ -311,7 +311,7 @@ export function Navbar({
 
             <div className="relative z-10">
               {/* Signed-in Member Summary Card */}
-              <div className="noor-glass rounded-xl p-4 mb-4 flex items-center justify-between gap-3">
+              <div className="noor-glass rounded-xl p-3.5 mb-3 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
                   <span className="noor-icon-squircle-accent h-10 w-10 inline-flex items-center justify-center font-subheading text-xs font-bold text-white shrink-0">
                     {initials}
@@ -330,7 +330,7 @@ export function Navbar({
                       setMenuOpen(false);
                       onOpenAccount();
                     }}
-                    className="font-subheading text-xs font-bold text-[#E83E75] hover:text-[#391725] shrink-0 cursor-pointer"
+                    className="min-h-[44px] px-2.5 inline-flex items-center font-subheading text-xs font-bold text-[#E83E75] hover:text-[#391725] shrink-0 cursor-pointer"
                   >
                     Account
                   </button>
@@ -342,7 +342,7 @@ export function Navbar({
                         setMenuOpen(false);
                         onOpenAdmin();
                       }}
-                      className="font-subheading text-xs font-bold text-[#E83E75] hover:text-[#391725] shrink-0 cursor-pointer"
+                      className="min-h-[44px] px-2.5 inline-flex items-center font-subheading text-xs font-bold text-[#E83E75] hover:text-[#391725] shrink-0 cursor-pointer"
                     >
                       Admin
                     </button>
@@ -362,7 +362,7 @@ export function Navbar({
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className="py-4 border-b border-[#F5A2BC]/45 font-display text-3xl font-bold text-[#391725] hover:text-[#E83E75] transition-colors flex items-baseline justify-between"
+                    className="min-h-[54px] py-3 sm:py-4 border-b border-[#F5A2BC]/45 font-display text-[26px] sm:text-3xl font-bold text-[#391725] hover:text-[#E83E75] transition-colors flex items-baseline justify-between"
                   >
                     <span>{link.label}</span>
                     <span className="font-subheading text-xs font-bold text-[#E83E75] tabular-nums">

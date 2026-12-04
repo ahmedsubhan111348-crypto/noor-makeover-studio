@@ -139,10 +139,10 @@ function ServiceCard({
           </div>
         )}
 
-        <div className="p-6 pb-5">
+        <div className="p-4.5 sm:p-6 pb-4 sm:pb-5">
           {/* Unboxed clean metadata line (zero pills) */}
-          <div className="flex items-center justify-between gap-3 font-subheading text-xs font-bold text-[#825A6A] mb-3.5">
-            <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center justify-between gap-2.5 font-subheading text-xs font-bold text-[#825A6A] mb-3">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
               <span className="tabular-nums text-[#E83E75]">{displayIndex}.</span>
               <span className="truncate">
                 {SERVICE_CATEGORIES.find((c) => c.key === service.category)?.label ?? service.category}
@@ -161,18 +161,18 @@ function ServiceCard({
             )}
           </div>
 
-          <h3 className="font-display text-[22px] sm:text-[24px] font-bold text-[#391725] leading-[1.18] group-hover:text-[#E83E75] transition-colors mb-2.5">
+          <h3 className="font-display text-[20px] sm:text-[24px] font-bold text-[#391725] leading-[1.18] group-hover:text-[#E83E75] transition-colors mb-2">
             {service.title}
           </h3>
 
-          <p className="text-[14px] leading-[1.68] text-[#5C3847]">
+          <p className="text-[13.5px] sm:text-[14px] leading-[1.64] sm:leading-[1.68] text-[#5C3847]">
             {service.description}
           </p>
         </div>
       </div>
 
       {/* Price baseline + booking actions */}
-      <div className="px-6 pb-6 pt-4 border-t border-[#F5A2BC]/35 bg-[#FFFBF9]/70 flex items-center justify-between gap-3">
+      <div className="px-4.5 pb-4.5 pt-3.5 sm:px-6 sm:pb-6 sm:pt-4 border-t border-[#F5A2BC]/35 bg-[#FFFBF9]/70 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-3">
         <div className="min-w-0">
           {service.priceLabel.trim() ? (
             <span className="font-subheading text-sm font-bold text-[#391725] tabular-nums block truncate">
@@ -185,11 +185,11 @@ function ServiceCard({
           )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onInquire(service.title)}
-            className="min-h-[38px] px-3 py-1.5 font-subheading text-xs font-bold text-[#391725] hover:text-[#E83E75] bg-white border border-[#F5A2BC]/60 hover:border-[#E83E75] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="min-h-[42px] sm:min-h-[38px] px-3 py-2 sm:py-1.5 font-subheading text-xs font-bold text-[#391725] hover:text-[#E83E75] bg-white border border-[#F5A2BC]/60 hover:border-[#E83E75] rounded-md transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center justify-center"
           >
             Inquire
           </button>
@@ -198,10 +198,10 @@ function ServiceCard({
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Book ${service.title} on WhatsApp`}
-            className="min-h-[38px] px-3.5 py-1.5 text-xs text-white noor-cta-primary rounded-md inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+            className="min-h-[42px] sm:min-h-[38px] px-3.5 py-2 sm:py-1.5 text-xs text-white noor-cta-primary rounded-md inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <span>Book Now</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
           </a>
         </div>
       </div>
@@ -253,7 +253,7 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
   return (
     <section
       id="services"
-      className="relative py-24 sm:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/45"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/45 overflow-x-clip"
     >
       <div
         aria-hidden="true"
@@ -263,20 +263,20 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Editorial Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-8 sm:mb-12">
           <div className="max-w-2xl">
-            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3.5">
+            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3.5">
               01. Curated Salon Menu
             </p>
-            <h2 className="heading-extrabold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.04] text-[#391725]">
+            <h2 className="heading-extrabold text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] text-[#391725]">
               Complete Luxury{' '}
               <span className="noor-gradient-text">Services</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm sm:text-[15px] leading-[1.72] text-[#5C3847]">
+          <p className="max-w-md text-sm sm:text-[15px] leading-[1.68] sm:leading-[1.72] text-[#5C3847]">
             Every service is customized to your skin tone, occasion, and comfort.
             Pricing is maintained live by our studio — select any treatment to book
             directly on WhatsApp.
@@ -284,11 +284,11 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
         </div>
 
         {/* Category Filter Tabs + Search */}
-        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-8 mb-10 border-b border-[#E9BFA2]/55">
+        <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 sm:gap-4 pb-6 sm:pb-8 mb-7 sm:mb-10 border-b border-[#E9BFA2]/55">
           <div
             role="tablist"
             aria-label="Service categories"
-            className="flex items-center gap-2 overflow-x-auto pb-2 xl:pb-0 -mx-1 px-1"
+            className="no-scrollbar flex items-center gap-2 overflow-x-auto snap-x snap-proximity pb-1 xl:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0"
           >
             {SERVICE_CATEGORIES.map((cat) => {
               const active = searchTerm.trim() === '' && selectedCategory === cat.key;
@@ -388,15 +388,15 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
             <div className="lg:col-span-5">
               <CategoryArtPanel meta={activeMeta} />
             </div>
-            <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-7 p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-5 sm:gap-6">
               <div>
-                <p className="font-subheading text-xs font-bold tracking-[0.18em] uppercase text-[#E83E75] mb-3">
+                <p className="font-subheading text-xs font-bold tracking-[0.18em] uppercase text-[#E83E75] mb-2.5 sm:mb-3">
                   Category {activeMeta.index} · {countsByCategory[activeMeta.key]} Treatments
                 </p>
-                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#391725] leading-[1.1] mb-4">
+                <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#391725] leading-[1.1] mb-3 sm:mb-4">
                   {activeMeta.headline}
                 </h3>
-                <p className="text-sm sm:text-[15px] leading-[1.72] text-[#5C3847] max-w-xl">
+                <p className="text-sm sm:text-[15px] leading-[1.68] sm:leading-[1.72] text-[#5C3847] max-w-xl">
                   {activeMeta.summary}
                 </p>
               </div>
@@ -440,7 +440,7 @@ export function ServicesSection({ onOpenBooking }: ServicesSectionProps) {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             <AnimatePresence mode="popLayout">
               {filteredServices.map((service, idx) => (
                 <ServiceCard

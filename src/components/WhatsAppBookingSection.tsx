@@ -93,7 +93,7 @@ export function WhatsAppBookingSection() {
   return (
     <section
       id="booking"
-      className="relative py-24 sm:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/50 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/50 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -104,25 +104,25 @@ export function WhatsAppBookingSection() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="max-w-2xl mb-14">
-          <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3.5">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+        <div className="max-w-2xl mb-9 sm:mb-14">
+          <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3.5">
             06. Reservations &amp; Concierge
           </p>
-          <h2 className="heading-extrabold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.04] text-[#391725]">
+          <h2 className="heading-extrabold text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] text-[#391725]">
             Book on{' '}
             <span className="noor-gradient-text">WhatsApp</span>
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-stretch">
           {/* Left Panel: Instant WhatsApp Message Builder */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55 }}
-            className="lg:col-span-5 noor-glass-soft rounded-xl p-7 sm:p-10 flex flex-col justify-between gap-8"
+            className="lg:col-span-5 noor-glass-soft rounded-xl p-5 sm:p-10 flex flex-col justify-between gap-6 sm:gap-8"
           >
             <div>
               <div className="flex items-center gap-3.5 mb-5">
@@ -178,11 +178,11 @@ export function WhatsAppBookingSection() {
               href={buildServiceWhatsAppUrl(quickService, whatsappBase)}
               target="_blank"
               rel="noopener noreferrer"
-              className="noor-cta-primary w-full min-h-[50px] px-6 py-3.5 text-xs sm:text-[13px] tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2.5"
+              className="noor-cta-primary w-full min-h-[50px] px-4 sm:px-6 py-3.5 text-xs sm:text-[13px] tracking-[0.06em] sm:tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 min-w-0"
             >
-              <MessageCircle className="h-4 w-4" />
-              <span>Book {quickService} on WhatsApp</span>
-              <ArrowUpRight className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4 shrink-0" />
+              <span className="truncate">Book {quickService} on WhatsApp</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" />
             </a>
           </motion.div>
 
@@ -192,7 +192,7 @@ export function WhatsAppBookingSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-7 noor-glass rounded-xl p-7 sm:p-10 flex flex-col justify-between"
+            className="lg:col-span-7 noor-glass rounded-xl p-5 sm:p-10 flex flex-col justify-between"
           >
             {submittedWhatsAppUrl ? (
               <div className="flex flex-col items-start justify-center h-full py-6">
@@ -385,9 +385,9 @@ export function WhatsAppBookingSection() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="noor-cta-primary min-h-[48px] px-7 py-3 text-xs tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+                    className="noor-cta-primary w-full sm:w-auto min-h-[48px] px-7 py-3 text-xs tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
                   >
-                    <Send className="h-3.5 w-3.5" />
+                    <Send className="h-3.5 w-3.5 shrink-0" />
                     <span>{submitting ? 'Submitting...' : 'Submit Inquiry'}</span>
                   </button>
                 </div>

@@ -33,6 +33,7 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
     const img = imgRef.current;
     if (!wrap || !img) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(max-width: 767px)').matches) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -58,11 +59,11 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
   return (
     <section
       id="about"
-      className="relative py-24 sm:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/50 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FFF7F4] border-t border-[#E9BFA2]/50 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         {/* Editorial Brand Story Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch mb-24 sm:mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-stretch mb-16 sm:mb-24 lg:mb-32">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -98,17 +99,17 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
               <button
                 type="button"
                 onClick={() => onOpenBooking('Bridal Consultation')}
-                className="noor-cta-primary min-h-[42px] px-5 py-2.5 text-xs tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center gap-2 cursor-pointer"
+                className="noor-cta-primary w-full sm:w-auto min-h-[46px] sm:min-h-[42px] px-5 py-2.5 text-xs tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Reserve Consultation</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </button>
             </div>
           </motion.div>
 
           <div
             ref={imageWrapRef}
-            className="lg:col-span-7 relative bg-white p-3 rounded-xl border border-[#E9BFA2]/70 shadow-[0_28px_60px_-28px_rgba(57,23,37,0.22)] min-h-[340px] sm:min-h-[450px] flex"
+            className="lg:col-span-7 relative bg-white p-2 sm:p-3 rounded-xl border border-[#E9BFA2]/70 shadow-[0_28px_60px_-28px_rgba(57,23,37,0.22)] min-h-[270px] sm:min-h-[450px] flex"
           >
             <div className="relative flex-1 overflow-hidden rounded-lg bg-[#FCE1E8]">
               {!imgError ? (
@@ -147,13 +148,13 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
         </div>
 
         {/* Why Choose Us — 6 Luminous Glass Pillars with Squircle Glass-Shine Icons */}
-        <div className="pt-16 border-t border-[#E9BFA2]/55">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div className="pt-12 sm:pt-16 border-t border-[#E9BFA2]/55">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-9 sm:mb-14">
             <div className="max-w-xl">
-              <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3">
+              <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3">
                 04. Why Choose Us
               </p>
-              <h2 className="heading-extrabold text-[clamp(2rem,3.6vw,3.2rem)] leading-[1.08] text-[#391725]">
+              <h2 className="heading-extrabold text-[clamp(1.85rem,7.8vw,3.2rem)] leading-[1.08] text-[#391725]">
                 Crafted Around{' '}
                 <span className="noor-gradient-text">Your Confidence</span>
               </h2>
@@ -164,7 +165,7 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {WHY_CHOOSE_US_PILLARS.map((pillar, idx) => {
               const Icon = PILLAR_ICONS[idx % PILLAR_ICONS.length];
               return (
@@ -178,7 +179,7 @@ export function AboutSection({ onOpenBooking }: AboutSectionProps) {
                     delay: idx * 0.05,
                     ease: [0.16, 1, 0.3, 1],
                   }}
-                  className="group noor-glass noor-glass-hover rounded-xl p-7 sm:p-8 flex flex-col justify-between"
+                  className="group noor-glass noor-glass-hover rounded-xl p-5 sm:p-8 flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-4 mb-6">

@@ -211,7 +211,7 @@ function SalonAppShell() {
   // 1. Hold rendering completely while verifying Firebase session token
   if (!authReady) {
     return (
-      <div className="min-h-screen bg-[#FFF7F4] text-[#391725] flex flex-col items-center justify-center p-6 relative overflow-hidden">
+      <div className="min-h-[100dvh] bg-[#FFF7F4] text-[#391725] flex flex-col items-center justify-center p-6 relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 h-[420px] w-[420px] rounded-full blur-[120px] opacity-60"
@@ -272,7 +272,7 @@ function SalonAppShell() {
 
   // 4. Full Main Website (accessible ONLY to authenticated, email-verified accounts)
   return (
-    <div className="min-h-screen bg-[#FFF7F4] text-[#391725] relative">
+    <div className="min-h-[100dvh] bg-[#FFF7F4] text-[#391725] relative overflow-x-clip">
       <LuxuryCursor />
       <CinematicIntro visible={showIntro} onComplete={handleIntroComplete} />
 

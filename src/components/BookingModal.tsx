@@ -106,28 +106,32 @@ export function BookingModal({ open, initialService, onClose }: BookingModalProp
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[85] bg-[#391725]/28 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-[85] bg-[#391725]/32 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Book an appointment"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            exit={{ opacity: 0, y: 18, scale: 0.985 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-[#FFF7F4] rounded-xl border border-[#F5A2BC]/75 p-6 sm:p-9 my-auto shadow-[0_36px_80px_-24px_rgba(57,23,37,0.28)] overflow-hidden"
+            className="relative w-full max-w-xl max-h-[92dvh] flex flex-col bg-[#FFF7F4] rounded-t-3xl sm:rounded-2xl border border-[#F5A2BC]/75 sm:my-auto shadow-[0_36px_80px_-24px_rgba(57,23,37,0.3)] overflow-hidden"
           >
-            <div className="h-[2px] w-full noor-gradient-line absolute top-0 left-0" aria-hidden="true" />
+            <div className="h-[2px] w-full noor-gradient-line shrink-0" aria-hidden="true" />
+            <div
+              aria-hidden="true"
+              className="sm:hidden mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#E9BFA2]/85 shrink-0"
+            />
 
-            <div className="flex items-start justify-between gap-4 mb-6">
+            <div className="flex items-start justify-between gap-4 px-5 pt-4 pb-3.5 sm:px-9 sm:pt-8 sm:pb-5 border-b border-[#F5A2BC]/30 sm:border-b-0 shrink-0">
               <div>
-                <p className="font-subheading text-xs font-bold tracking-[0.18em] uppercase text-[#E83E75] mb-1.5">
+                <p className="font-subheading text-[11px] sm:text-xs font-bold tracking-[0.18em] uppercase text-[#E83E75] mb-1">
                   Noor Makeover Studio
                 </p>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#391725]">
+                <h2 className="font-display text-xl sm:text-3xl font-bold text-[#391725]">
                   Book Your Appointment
                 </h2>
               </div>
@@ -135,11 +139,13 @@ export function BookingModal({ open, initialService, onClose }: BookingModalProp
                 type="button"
                 onClick={onClose}
                 aria-label="Close booking dialog"
-                className="noor-icon-squircle h-10 w-10 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer shrink-0"
+                className="noor-icon-squircle h-11 w-11 sm:h-10 sm:w-10 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer shrink-0"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
+
+            <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-9 sm:pt-0 sm:pb-9">
 
             {successUrl ? (
               <div className="py-4">
@@ -328,6 +334,7 @@ export function BookingModal({ open, initialService, onClose }: BookingModalProp
                 </div>
               </form>
             )}
+            </div>
           </motion.div>
         </motion.div>
       )}

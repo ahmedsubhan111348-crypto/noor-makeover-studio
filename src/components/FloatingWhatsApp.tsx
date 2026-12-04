@@ -1,9 +1,37 @@
 import { MessageCircle } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { useSalon } from '../context/SalonContext';
+import {
+  COOKIE_CONSENT_EVENT,
+  COOKIE_CONSENT_STORAGE_KEY,
+  readStoredCookieConsent,
+} from '../lib/cookieConsent';
 import { buildGeneralWhatsAppUrl } from '../lib/whatsapp';
 
 export function FloatingWhatsApp() {
   const { settings } = useSalon();
+  const [hasCookieDecision, setHasCookieDecision] = useState<boolean>(
+    () => readStoredCookieConsent() !== null,
+  );
+
+  useEffect(() => {
+    const syncConsent = () => setHasCookieDecision(readStoredCookieConsent() !== null);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === COOKIE_CONSENT_STORAGE_KEY) syncConsent();
+    };
+    window.addEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_EVENT, syncConsent);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  // Avoid overlapping the floating GDPR cookie banner on small mobile screens before consent is chosen
+  if (!hasCookieDecision) {
+    return null;
+  }
+
   const whatsappUrl = buildGeneralWhatsAppUrl(
     settings.whatsappLink || settings.whatsappNumber,
   );
@@ -14,7 +42,7 @@ export function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat on WhatsApp with ${settings.brandName}`}
-      className="group fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 h-13 w-13 sm:h-14 sm:w-14 flex items-center justify-center"
+      className="group fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 sm:bottom-7 sm:right-7 z-40 h-13 w-13 sm:h-14 sm:w-14 flex items-center justify-center"
     >
       <span className="noor-icon-squircle-accent h-full w-full flex items-center justify-center text-white">
         <MessageCircle className="h-6 w-6" />

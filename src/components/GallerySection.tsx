@@ -7,7 +7,7 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
 import { useSalon } from '../context/SalonContext';
 import { GALLERY_CATEGORIES } from '../data/seedData';
 import { buildServiceWhatsAppUrl } from '../lib/whatsapp';
@@ -176,6 +176,8 @@ export function GallerySection() {
   const { gallery, settings } = useSalon();
   const [activeCategory, setActiveCategory] = useState<'All' | GalleryCategory>('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
+  const touchStartYRef = useRef<number | null>(null);
 
   const whatsappBase = settings.whatsappLink || settings.whatsappNumber;
 
@@ -209,10 +211,47 @@ export function GallerySection() {
     };
   }, [lightboxItem, currentIdx, filteredItems]);
 
+  const goPrevLightbox = () => {
+    if (filteredItems.length <= 1 || currentIdx < 0) return;
+    setLightboxItem(
+      filteredItems[(currentIdx - 1 + filteredItems.length) % filteredItems.length],
+    );
+  };
+
+  const goNextLightbox = () => {
+    if (filteredItems.length <= 1 || currentIdx < 0) return;
+    setLightboxItem(filteredItems[(currentIdx + 1) % filteredItems.length]);
+  };
+
+  const handleLightboxTouchStart = (e: TouchEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.tagName === 'INPUT') {
+      touchStartXRef.current = null;
+      return;
+    }
+    touchStartXRef.current = e.touches[0]?.clientX ?? null;
+    touchStartYRef.current = e.touches[0]?.clientY ?? null;
+  };
+
+  const handleLightboxTouchEnd = (e: TouchEvent<HTMLDivElement>) => {
+    if (touchStartXRef.current === null || touchStartYRef.current === null) return;
+    const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+    const endY = e.changedTouches[0]?.clientY ?? touchStartYRef.current;
+    const dx = endX - touchStartXRef.current;
+    const dy = endY - touchStartYRef.current;
+    touchStartXRef.current = null;
+    touchStartYRef.current = null;
+
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      if (dx < 0) goNextLightbox();
+      else goPrevLightbox();
+    }
+  };
+
   return (
     <section
       id="gallery"
-      className="relative py-24 sm:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/45 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/45 overflow-hidden"
     >
       {/* Subtle creamy sunlit ambient glow */}
       <div
@@ -230,19 +269,19 @@ export function GallerySection() {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-8 sm:mb-12">
           <div className="max-w-2xl">
-            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3.5">
+            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3.5">
               02. Visual Lookbook
             </p>
-            <h2 className="heading-extrabold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.04] text-[#391725]">
+            <h2 className="heading-extrabold text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] text-[#391725]">
               The Luxury{' '}
               <span className="noor-gradient-text">Gallery</span>
             </h2>
           </div>
 
-          <p className="max-w-md text-sm sm:text-[15px] leading-[1.72] text-[#5C3847]">
+          <p className="max-w-md text-sm sm:text-[15px] leading-[1.68] sm:leading-[1.72] text-[#5C3847]">
             A curated Pinterest-inspired lookbook of bridal makeovers, soft glam, hair
             couture, mehndi &amp; nails, and our sunlit salon sanctuary. Upload real
             studio photography anytime in the Admin Studio.
@@ -253,7 +292,7 @@ export function GallerySection() {
         <div
           role="tablist"
           aria-label="Gallery filter categories"
-          className="flex items-center gap-2 overflow-x-auto pb-5 mb-10 border-b border-[#F5A2BC]/60"
+          className="no-scrollbar flex items-center gap-2 overflow-x-auto snap-x snap-proximity pb-4 sm:pb-5 mb-7 sm:mb-10 border-b border-[#F5A2BC]/60 -mx-4 px-4 sm:mx-0 sm:px-0"
         >
           {GALLERY_CATEGORIES.map((cat) => {
             const active = activeCategory === cat;
@@ -264,7 +303,7 @@ export function GallerySection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveCategory(cat)}
-                className={`min-h-[40px] px-4 py-2 font-subheading text-xs sm:text-[13px] font-bold rounded-md transition-all cursor-pointer whitespace-nowrap shrink-0 border ${
+                className={`min-h-[44px] sm:min-h-[40px] px-4 py-2 font-subheading text-xs sm:text-[13px] font-bold rounded-md transition-all cursor-pointer whitespace-nowrap shrink-0 border snap-start ${
                   active
                     ? 'noor-cta-primary text-white border-transparent'
                     : 'bg-[#FFF7F4]/90 text-[#391725] border-[#F5A2BC]/60 hover:border-[#E83E75] hover:bg-white shadow-sm'
@@ -312,7 +351,7 @@ export function GallerySection() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.22 }}
-            className="fixed inset-0 z-[80] bg-[#FFF7F4]/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-8"
+            className="fixed inset-0 z-[80] h-[100dvh] bg-[#FFF7F4]/96 backdrop-blur-2xl flex flex-col justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-8"
             role="dialog"
             aria-modal="true"
             aria-label={lightboxItem.title}
@@ -320,43 +359,61 @@ export function GallerySection() {
           >
             {/* Top controls */}
             <div
-              className="flex items-center justify-between gap-4 max-w-6xl w-full mx-auto"
+              className="flex items-center justify-between gap-3 max-w-6xl w-full mx-auto shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="font-subheading text-xs font-bold text-[#5C3847] flex items-center gap-2">
-                <span className="text-[#E83E75] uppercase tracking-[0.14em]">
+              <div className="font-subheading text-xs font-bold text-[#5C3847] flex items-center gap-2 min-w-0">
+                <span className="text-[#E83E75] uppercase tracking-[0.14em] truncate">
                   {lightboxItem.category}
                 </span>
                 <span aria-hidden="true" className="text-[#E9BFA2]">·</span>
-                <span className="tabular-nums">
+                <span className="tabular-nums whitespace-nowrap">
                   {currentIdx + 1} / {filteredItems.length}
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={() => setLightboxItem(null)}
-                aria-label="Close full-screen preview"
-                className="noor-icon-squircle h-11 w-11 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                {filteredItems.length > 1 && (
+                  <div className="flex sm:hidden items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={goPrevLightbox}
+                      aria-label="Previous image"
+                      className="noor-icon-squircle h-11 w-11 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer"
+                    >
+                      <ArrowLeft className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={goNextLightbox}
+                      aria-label="Next image"
+                      className="noor-icon-squircle h-11 w-11 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer"
+                    >
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setLightboxItem(null)}
+                  aria-label="Close full-screen preview"
+                  className="noor-icon-squircle h-11 w-11 text-[#391725] hover:text-[#E83E75] flex items-center justify-center cursor-pointer"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
-            {/* Center frame */}
+            {/* Center frame (swipeable on mobile) */}
             <div
-              className="relative flex-1 my-4 flex items-center justify-center max-w-5xl w-full mx-auto min-h-0"
+              className="relative flex-1 my-3 sm:my-4 flex items-center justify-center max-w-5xl w-full mx-auto min-h-0"
               onClick={(e) => e.stopPropagation()}
+              onTouchStart={handleLightboxTouchStart}
+              onTouchEnd={handleLightboxTouchEnd}
             >
               {filteredItems.length > 1 && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setLightboxItem(
-                      filteredItems[
-                        (currentIdx - 1 + filteredItems.length) % filteredItems.length
-                      ],
-                    )
-                  }
+                  onClick={goPrevLightbox}
                   aria-label="Previous image"
                   className="hidden sm:flex noor-icon-squircle absolute left-0 -translate-x-14 h-12 w-12 text-[#391725] hover:text-[#E83E75] items-center justify-center cursor-pointer"
                 >
@@ -364,9 +421,9 @@ export function GallerySection() {
                 </button>
               )}
 
-              <div className="relative max-h-[68vh] w-full flex items-center justify-center overflow-hidden bg-white p-2.5 rounded-xl border border-[#F5A2BC]/60 shadow-[0_32px_70px_-24px_rgba(57,23,37,0.22)]">
+              <div className="relative max-h-[64dvh] sm:max-h-[68vh] w-full flex items-center justify-center overflow-hidden bg-white p-2 sm:p-2.5 rounded-xl border border-[#F5A2BC]/60 shadow-[0_32px_70px_-24px_rgba(57,23,37,0.22)]">
                 {lightboxItem.isBeforeAfter && lightboxItem.beforeImageUrl ? (
-                  <div className="w-full h-[60vh] rounded-lg overflow-hidden">
+                  <div className="w-full h-[54dvh] sm:h-[60vh] rounded-lg overflow-hidden">
                     <BeforeAfterSlider
                       beforeUrl={lightboxItem.beforeImageUrl}
                       afterUrl={lightboxItem.imageUrl}
@@ -378,7 +435,7 @@ export function GallerySection() {
                     src={lightboxItem.imageUrl}
                     alt={lightboxItem.title}
                     referrerPolicy="no-referrer"
-                    className="max-h-[64vh] w-auto max-w-full object-contain rounded-lg"
+                    className="max-h-[60dvh] sm:max-h-[64vh] w-auto max-w-full object-contain rounded-lg"
                   />
                 )}
               </div>
@@ -386,9 +443,7 @@ export function GallerySection() {
               {filteredItems.length > 1 && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setLightboxItem(filteredItems[(currentIdx + 1) % filteredItems.length])
-                  }
+                  onClick={goNextLightbox}
                   aria-label="Next image"
                   className="hidden sm:flex noor-icon-squircle absolute right-0 translate-x-14 h-12 w-12 text-[#391725] hover:text-[#E83E75] items-center justify-center cursor-pointer"
                 >
@@ -399,15 +454,15 @@ export function GallerySection() {
 
             {/* Bottom caption & WhatsApp booking */}
             <div
-              className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-4 border-t border-[#E9BFA2]/60"
+              className="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-end justify-between gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-[#E9BFA2]/60 shrink-0"
               onClick={(e) => e.stopPropagation()}
             >
-              <div>
-                <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#391725]">
+              <div className="min-w-0">
+                <h3 className="font-display text-xl sm:text-3xl font-bold text-[#391725] leading-tight">
                   {lightboxItem.title}
                 </h3>
                 {lightboxItem.caption && (
-                  <p className="text-xs sm:text-sm text-[#5C3847] mt-1 max-w-2xl">
+                  <p className="text-xs sm:text-sm text-[#5C3847] mt-1 max-w-2xl line-clamp-2 sm:line-clamp-none">
                     {lightboxItem.caption}
                   </p>
                 )}
@@ -419,10 +474,10 @@ export function GallerySection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="noor-cta-primary min-h-[44px] px-5 py-2.5 text-xs tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
+                className="noor-cta-primary w-full sm:w-auto min-h-[46px] sm:min-h-[44px] px-5 py-2.5 text-xs tracking-[0.08em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0"
               >
                 <span>Book This Look</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
               </a>
             </div>
           </motion.div>

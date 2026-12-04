@@ -775,16 +775,16 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
   ];
 
   return (
-    <div className="min-h-screen bg-[#FFF7F4] text-[#391725] flex flex-col lg:flex-row">
-      {/* Sidebar */}
-      <aside className="w-full lg:w-72 shrink-0 bg-gradient-to-b from-[#FCE1E8]/85 via-[#FFF7F4] to-[#FCE1E8]/55 border-b lg:border-b-0 lg:border-r border-[#F5A2BC]/45 flex flex-col justify-between backdrop-blur-md">
+    <div className="min-h-[100dvh] bg-[#FFF7F4] text-[#391725] flex flex-col lg:flex-row overflow-x-clip">
+      {/* Sidebar (Sticky top navigation bar on mobile) */}
+      <aside className="sticky top-0 z-30 lg:static w-full lg:w-72 shrink-0 bg-[#FFF7F4]/94 lg:bg-gradient-to-b lg:from-[#FCE1E8]/85 lg:via-[#FFF7F4] lg:to-[#FCE1E8]/55 border-b lg:border-b-0 lg:border-r border-[#F5A2BC]/45 flex flex-col justify-between backdrop-blur-xl pt-[env(safe-area-inset-top)] lg:pt-0">
         <div>
-          <div className="p-5 sm:p-6 border-b border-[#F5A2BC]/40 flex items-center justify-between gap-3 lg:block">
+          <div className="px-4 py-3 sm:p-5 lg:p-6 border-b border-[#F5A2BC]/40 flex items-center justify-between gap-3 lg:block">
             <div className="min-w-0">
-              <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#E83E75]">
+              <p className="font-subheading text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#E83E75]">
                 Studio Management
               </p>
-              <p className="heading-extrabold text-2xl text-[#391725] mt-0.5">
+              <p className="heading-extrabold text-xl sm:text-2xl text-[#391725] mt-0.5 truncate">
                 Noor Admin
               </p>
               <p className="text-xs text-[#825A6A] truncate mt-0.5">
@@ -795,7 +795,7 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
               <button
                 type="button"
                 onClick={onBackToSite}
-                className="noor-cta-secondary rounded-lg px-3.5 py-2 text-xs cursor-pointer"
+                className="noor-cta-secondary min-h-[40px] rounded-lg px-3.5 py-2 text-xs cursor-pointer whitespace-nowrap"
               >
                 View Site
               </button>
@@ -803,7 +803,7 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
                 type="button"
                 aria-label="Sign out of Admin Studio"
                 onClick={() => void logout('You have been signed out securely.')}
-                className="noor-icon-squircle h-9 w-9 inline-flex items-center justify-center text-[#825A6A] hover:text-[#9E1C46] cursor-pointer"
+                className="noor-icon-squircle h-10 w-10 inline-flex items-center justify-center text-[#825A6A] hover:text-[#9E1C46] cursor-pointer"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -812,7 +812,7 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
 
           <nav
             aria-label="Admin sections"
-            className="flex lg:flex-col overflow-x-auto lg:overflow-visible p-3 gap-1.5"
+            className="no-scrollbar flex lg:flex-col overflow-x-auto lg:overflow-visible snap-x snap-proximity px-3 py-2 sm:p-3 gap-1.5"
           >
             {NAV_ITEMS.map((item) => {
               const Icon = item.icon;
@@ -876,7 +876,7 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 min-w-0 p-5 sm:p-8 lg:p-10 max-w-6xl">
+      <main className="flex-1 min-w-0 px-4 pt-5 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:p-8 lg:p-10 max-w-6xl">
         {/* Toast feedback */}
         {toast && (
           <div
@@ -1165,7 +1165,109 @@ export function AdminDashboard({ onBackToSite }: AdminDashboardProps) {
               />
             </div>
 
-            <div className="overflow-x-auto noor-glass rounded-2xl">
+            {/* Mobile Touch-First Service Cards (no sideways table scrolling) */}
+            <div className="md:hidden space-y-3">
+              {filteredServices.map((svc) => {
+                const draftPrice = inlinePrices[svc.id] ?? svc.priceLabel;
+                const priceDirty = draftPrice !== svc.priceLabel;
+                return (
+                  <div
+                    key={svc.id}
+                    className="noor-glass rounded-xl p-4 space-y-3"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.12em] text-[#E83E75]">
+                          {svc.category}
+                          {svc.featured ? ' · Signature' : ''}
+                        </p>
+                        <p className="font-display text-lg font-bold text-[#391725] leading-snug mt-0.5">
+                          {svc.title}
+                        </p>
+                        <p className="text-xs text-[#825A6A] tabular-nums mt-0.5">
+                          {svc.duration || 'Flexible duration'}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => openEditService(svc)}
+                          aria-label={`Edit ${svc.title}`}
+                          className="noor-icon-squircle h-10 w-10 inline-flex items-center justify-center text-[#391725] hover:text-[#E83E75] cursor-pointer"
+                        >
+                          <Edit3 className="h-4 w-4" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPendingDelete({
+                              label: svc.title,
+                              onConfirm: () => deleteService(svc.id),
+                            })
+                          }
+                          aria-label={`Delete ${svc.title}`}
+                          className="noor-icon-squircle h-10 w-10 inline-flex items-center justify-center text-[#5C3847] hover:text-[#E83E75] cursor-pointer"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 pt-2 border-t border-[#F5A2BC]/30">
+                      <input
+                        type="text"
+                        value={draftPrice}
+                        maxLength={FIELD_LIMITS.service.priceLabelMax}
+                        onChange={(e) =>
+                          setInlinePrices((prev) => ({
+                            ...prev,
+                            [svc.id]: e.target.value,
+                          }))
+                        }
+                        placeholder="Price on inquiry"
+                        aria-label={`Price for ${svc.title}`}
+                        className="flex-1 min-w-0 min-h-[42px] bg-white border border-[#F5A2BC]/65 rounded-lg px-3 py-2 text-sm text-[#391725] placeholder:text-[#825A6A]/65 tabular-nums focus:border-[#E83E75] focus:outline-none"
+                      />
+                      {priceDirty ? (
+                        <button
+                          type="button"
+                          disabled={savingPriceId === svc.id}
+                          onClick={() => handleQuickSavePrice(svc)}
+                          className="noor-cta-primary min-h-[42px] rounded-lg px-3.5 py-2 text-xs text-white cursor-pointer inline-flex items-center gap-1 shrink-0 whitespace-nowrap"
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                          <span>{savingPriceId === svc.id ? '...' : 'Save'}</span>
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            try {
+                              await updateService(svc.id, { isActive: !svc.isActive }, svc);
+                              showSuccess(
+                                `${svc.title} is now ${!svc.isActive ? 'active' : 'hidden'}.`,
+                              );
+                            } catch (err) {
+                              showError(formatError(err));
+                            }
+                          }}
+                          className={`min-h-[42px] px-3 rounded-lg border font-subheading text-xs font-bold cursor-pointer transition-colors shrink-0 whitespace-nowrap ${
+                            svc.isActive
+                              ? 'border-[#E83E75]/35 bg-[#FCE1E8]/45 text-[#E83E75]'
+                              : 'border-[#E9BFA2]/60 bg-white text-[#825A6A]'
+                          }`}
+                        >
+                          {svc.isActive ? 'Visible' : 'Hidden'}
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop Services Table */}
+            <div className="hidden md:block overflow-x-auto noor-glass rounded-2xl">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
                   <tr className="border-b border-[#F5A2BC]/45 bg-[#FCE1E8]/45 font-subheading text-[11px] font-bold uppercase tracking-[0.12em] text-[#5C3847]">

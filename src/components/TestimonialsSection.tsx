@@ -9,7 +9,7 @@ export function TestimonialsSection() {
   return (
     <section
       id="testimonials"
-      className="relative py-24 sm:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/45 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/45 overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -17,13 +17,13 @@ export function TestimonialsSection() {
         style={{ background: 'radial-gradient(circle, #FFF7F4 0%, transparent 72%)' }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-9 sm:mb-14">
           <div className="max-w-2xl">
-            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3.5">
+            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3.5">
               05. Client Impressions
             </p>
-            <h2 className="heading-extrabold text-[clamp(2.2rem,4vw,3.5rem)] leading-[1.06] text-[#391725]">
+            <h2 className="heading-extrabold text-[clamp(2rem,8.5vw,3.5rem)] leading-[1.06] text-[#391725]">
               Words of{' '}
               <span className="noor-gradient-text">Appreciation</span>
             </h2>
@@ -51,7 +51,7 @@ export function TestimonialsSection() {
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {testimonials.map((review, idx) => (
               <motion.blockquote
                 key={review.id}
@@ -63,10 +63,10 @@ export function TestimonialsSection() {
                   delay: idx * 0.06,
                   ease: [0.16, 1, 0.3, 1],
                 }}
-                className="noor-glass noor-glass-hover rounded-xl p-7 sm:p-9 flex flex-col justify-between gap-7"
+                className="noor-glass noor-glass-hover rounded-xl p-5 sm:p-9 flex flex-col justify-between gap-5 sm:gap-7"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-4 mb-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2.5 mb-4 sm:mb-5">
                     <div className="flex items-center gap-3">
                       <span className="noor-icon-squircle h-10 w-10 inline-flex items-center justify-center text-[#E83E75] shrink-0">
                         <Quote className="h-4 w-4" />

@@ -235,24 +235,28 @@ export function AccountModal({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[85] bg-[#391725]/28 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-[85] bg-[#391725]/32 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-label="Account profile and settings"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, y: 16, scale: 0.98 }}
+            initial={{ opacity: 0, y: 24, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
+            exit={{ opacity: 0, y: 18, scale: 0.985 }}
             transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-xl bg-[#FFF7F4] border border-[#F5A2BC]/75 rounded-3xl overflow-hidden shadow-[0_32px_80px_-24px_rgba(57,23,37,0.34)] my-auto"
+            className="relative w-full max-w-xl max-h-[92dvh] flex flex-col bg-[#FFF7F4] border border-[#F5A2BC]/75 rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-[0_32px_80px_-24px_rgba(57,23,37,0.34)] sm:my-auto"
           >
-            <div className="h-[2px] w-full noor-gradient-line" aria-hidden="true" />
+            <div className="h-[2px] w-full noor-gradient-line shrink-0" aria-hidden="true" />
+            <div
+              aria-hidden="true"
+              className="sm:hidden mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#E9BFA2]/85 shrink-0"
+            />
 
             {/* Top Account Summary Header */}
-            <div className="p-6 sm:p-7 bg-gradient-to-br from-[#FCE1E8]/70 via-[#FFF7F4] to-[#FFF7F4] border-b border-[#F5A2BC]/40">
+            <div className="p-4.5 sm:p-7 bg-gradient-to-br from-[#FCE1E8]/70 via-[#FFF7F4] to-[#FFF7F4] border-b border-[#F5A2BC]/40 shrink-0">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-center gap-4 min-w-0">
                   <span className="noor-icon-squircle-accent h-14 w-14 inline-flex items-center justify-center font-display text-lg font-bold text-white shrink-0">
@@ -275,14 +279,14 @@ export function AccountModal({
                   type="button"
                   onClick={onClose}
                   aria-label="Close account modal"
-                  className="noor-icon-squircle h-10 w-10 text-[#391725] hover:text-[#E83E75] inline-flex items-center justify-center cursor-pointer shrink-0"
+                  className="noor-icon-squircle h-11 w-11 sm:h-10 sm:w-10 text-[#391725] hover:text-[#E83E75] inline-flex items-center justify-center cursor-pointer shrink-0"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Navigation Tabs */}
-              <div className="mt-6 grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-white/75 border border-[#F5A2BC]/50">
+              <div className="mt-4 sm:mt-6 grid grid-cols-3 gap-1 sm:gap-1.5 p-1 rounded-xl bg-white/75 border border-[#F5A2BC]/50">
                 {(
                   [
                     { key: 'profile', label: 'Profile', icon: UserIcon },
@@ -301,13 +305,13 @@ export function AccountModal({
                       key={item.key}
                       type="button"
                       onClick={() => setTab(item.key)}
-                      className={`min-h-[38px] px-2 rounded-lg font-subheading text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                      className={`min-h-[42px] sm:min-h-[38px] px-1.5 sm:px-2 rounded-lg font-subheading text-[11px] sm:text-xs font-bold inline-flex items-center justify-center gap-1 sm:gap-1.5 transition-all cursor-pointer ${
                         active
                           ? 'noor-gradient-bg text-white shadow-[0_8px_18px_-10px_rgba(232,62,117,0.55)]'
                           : 'text-[#5C3847] hover:text-[#391725]'
                       }`}
                     >
-                      <Icon className="h-3.5 w-3.5 shrink-0" />
+                      <Icon className="h-3.5 w-3.5 shrink-0 hidden sm:inline" />
                       <span className="truncate">{item.label}</span>
                     </button>
                   );
@@ -316,7 +320,7 @@ export function AccountModal({
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-7 max-h-[60vh] overflow-y-auto">
+            <div className="flex-1 p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-7 overflow-y-auto overscroll-contain">
               {tab === 'profile' && (
                 <form onSubmit={handleSaveProfile} className="space-y-4">
                   {profileNotice && (

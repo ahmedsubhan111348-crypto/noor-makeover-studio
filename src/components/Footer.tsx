@@ -19,8 +19,8 @@ export function Footer({ onOpenAdmin, onReplayIntro, onOpenCookieSettings }: Foo
   const hasFacebook = settings.facebookUrl.trim().startsWith('https://');
 
   return (
-    <footer className="bg-[#FFF7F4] border-t border-[#E9BFA2]/65 py-14 sm:py-16">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8">
+    <footer className="bg-[#FFF7F4] border-t border-[#E9BFA2]/65 pt-12 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:py-16">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E9BFA2]/55">
           <div className="md:col-span-5">
             <p className="font-display text-2xl sm:text-3xl font-bold tracking-[-0.015em] text-[#391725] mb-3">
@@ -146,7 +146,7 @@ export function Footer({ onOpenAdmin, onReplayIntro, onOpenCookieSettings }: Foo
             <button
               type="button"
               onClick={onOpenCookieSettings}
-              className="text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline transition-colors cursor-pointer whitespace-nowrap"
+              className="min-h-[36px] inline-flex items-center text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline transition-colors cursor-pointer whitespace-nowrap"
             >
               Cookie Settings
             </button>

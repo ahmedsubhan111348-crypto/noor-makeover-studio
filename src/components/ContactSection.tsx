@@ -33,15 +33,15 @@ export function ContactSection({ onOpenBooking, onOpenAdmin }: ContactSectionPro
   return (
     <section
       id="contact"
-      className="relative py-24 sm:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/50 overflow-hidden"
+      className="relative py-16 sm:py-24 lg:py-32 bg-[#FCE1E8] border-t border-[#F5A2BC]/50 overflow-hidden"
     >
-      <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14">
+      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-8 mb-9 sm:mb-14">
           <div className="max-w-2xl">
-            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-3.5">
+            <p className="font-subheading text-xs font-bold tracking-[0.2em] uppercase text-[#E83E75] mb-2.5 sm:mb-3.5">
               07. Visit &amp; Connect
             </p>
-            <h2 className="heading-extrabold text-[clamp(2.25rem,4.2vw,3.75rem)] leading-[1.04] text-[#391725]">
+            <h2 className="heading-extrabold text-[clamp(2rem,8.5vw,3.75rem)] leading-[1.04] text-[#391725]">
               Get in{' '}
               <span className="noor-gradient-text">Touch</span>
             </h2>
@@ -50,19 +50,19 @@ export function ContactSection({ onOpenBooking, onOpenAdmin }: ContactSectionPro
           <button
             type="button"
             onClick={() => onOpenBooking()}
-            className="noor-cta-primary self-start lg:self-auto min-h-[46px] px-6 py-3 text-xs tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+            className="noor-cta-primary w-full sm:w-auto sm:self-start lg:self-auto min-h-[46px] px-6 py-3 text-xs tracking-[0.09em] uppercase text-white rounded-md inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
           >
             <span>Book Appointment</span>
-            <ArrowUpRight className="h-4 w-4" />
+            <ArrowUpRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 items-stretch">
           {/* Contact Details Column with Squircle Glass-Shine Icon Tiles */}
-          <div className="lg:col-span-5 grid grid-cols-1 gap-4">
+          <div className="lg:col-span-5 grid grid-cols-1 gap-3.5 sm:gap-4">
             {/* Official WhatsApp */}
-            <div className="noor-glass rounded-xl p-6 flex items-start gap-4">
-              <span className="noor-icon-squircle-accent h-12 w-12 inline-flex items-center justify-center text-white shrink-0">
+            <div className="noor-glass rounded-xl p-4.5 sm:p-6 flex items-start gap-3.5 sm:gap-4">
+              <span className="noor-icon-squircle-accent h-11 w-11 sm:h-12 sm:w-12 inline-flex items-center justify-center text-white shrink-0">
                 <MessageCircle className="h-5 w-5" />
               </span>
               <div className="min-w-0">
@@ -73,7 +73,7 @@ export function ContactSection({ onOpenBooking, onOpenAdmin }: ContactSectionPro
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-display text-2xl sm:text-[26px] font-bold text-[#391725] hover:text-[#E83E75] transition-colors tabular-nums block"
+                  className="font-display text-xl sm:text-[26px] font-bold text-[#391725] hover:text-[#E83E75] transition-colors tabular-nums block break-words"
                 >
                   {settings.whatsappNumber}
                 </a>
@@ -191,17 +191,17 @@ export function ContactSection({ onOpenBooking, onOpenAdmin }: ContactSectionPro
           </div>
 
           {/* Bright Light Luxury Google Maps Frame / Architectural Placeholder */}
-          <div className="lg:col-span-7 bg-white p-2.5 rounded-xl border border-[#F5A2BC]/60 shadow-[0_24px_56px_-26px_rgba(57,23,37,0.2)] min-h-[390px] flex flex-col">
+          <div className="lg:col-span-7 bg-white p-2 sm:p-2.5 rounded-xl border border-[#F5A2BC]/60 shadow-[0_24px_56px_-26px_rgba(57,23,37,0.2)] min-h-[300px] sm:min-h-[390px] flex flex-col">
             {hasEmbed ? (
               <iframe
                 title={`${settings.brandName} location on Google Maps`}
                 src={settings.googleMapsEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full min-h-[380px] border-0 rounded-lg"
+                className="w-full h-full min-h-[290px] sm:min-h-[380px] border-0 rounded-lg"
               />
             ) : (
-              <div className="relative flex-1 rounded-lg flex flex-col items-center justify-center p-8 sm:p-12 text-center bg-[#FFF7F4] overflow-hidden border border-[#E9BFA2]/45">
+              <div className="relative flex-1 rounded-lg flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-[#FFF7F4] overflow-hidden border border-[#E9BFA2]/45">
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 800 500"

@@ -483,7 +483,7 @@ export function AuthGate({
     'block font-subheading text-[12px] font-bold tracking-[0.02em] text-[#391725] mb-1.5';
 
   return (
-    <div className="min-h-screen w-full relative overflow-hidden bg-[#FFF7F4] text-[#391725] flex items-center justify-center p-4 sm:p-6 lg:p-10">
+    <div className="min-h-[100dvh] w-full relative overflow-x-clip bg-[#FFF7F4] text-[#391725] flex items-start lg:items-center justify-center px-3.5 sm:px-6 lg:px-10 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[calc(7.5rem+env(safe-area-inset-bottom))] sm:py-10 sm:pb-28 lg:py-10">
       {/* Luminous Sunlit Beauty Background Image + Light Luxury Veil */}
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0">
         <img
@@ -569,25 +569,25 @@ export function AuthGate({
         {/* Right Frosted Glass Authentication Card */}
         <div className="lg:col-span-6 w-full max-w-[490px] mx-auto">
           {/* Mobile Brand Header */}
-          <div className="lg:hidden text-center mb-6">
-            <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.2em] text-[#E83E75] mb-1.5">
+          <div className="lg:hidden text-center mb-4 sm:mb-6">
+            <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.18em] text-[#E83E75] mb-1">
               Where Beauty Becomes an Art
             </p>
-            <h1 className="heading-extrabold text-3xl sm:text-4xl text-[#391725]">
+            <h1 className="heading-extrabold text-[1.85rem] sm:text-4xl leading-[1.06] text-[#391725]">
               Noor Makeover Studio
             </h1>
           </div>
 
-          <div className="relative noor-glass rounded-3xl p-6 sm:p-9 overflow-hidden shadow-[0_30px_80px_-28px_rgba(57,23,37,0.22)]">
+          <div className="relative noor-glass rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-9 overflow-hidden shadow-[0_30px_80px_-28px_rgba(57,23,37,0.22)]">
             <div
               aria-hidden="true"
               className="h-[2px] w-full noor-gradient-line absolute top-0 left-0"
             />
 
             {/* Card Header Badge */}
-            <div className="flex items-center justify-between gap-3 mb-6">
-              <div className="inline-flex items-center gap-3">
-                <span className="noor-icon-squircle-accent h-11 w-11 inline-flex items-center justify-center text-white shrink-0">
+            <div className="flex items-center justify-between gap-2.5 mb-5 sm:mb-6">
+              <div className="inline-flex items-center gap-3 min-w-0">
+                <span className="noor-icon-squircle-accent h-10 w-10 sm:h-11 sm:w-11 inline-flex items-center justify-center text-white shrink-0">
                   {needsEmailVerification ? (
                     <MailCheck className="h-5 w-5" />
                   ) : adminMode ? (
@@ -598,15 +598,15 @@ export function AuthGate({
                     <Lock className="h-5 w-5" />
                   )}
                 </span>
-                <div>
-                  <p className="font-subheading text-[11px] font-bold uppercase tracking-[0.16em] text-[#E83E75]">
+                <div className="min-w-0">
+                  <p className="font-subheading text-[10.5px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[#E83E75] truncate">
                     {needsEmailVerification
                       ? 'Email Verification'
                       : adminMode
                         ? 'Authorized Staff Only'
                         : 'Member Access'}
                   </p>
-                  <p className="font-display text-lg font-bold text-[#391725] leading-tight">
+                  <p className="font-display text-base sm:text-lg font-bold text-[#391725] leading-tight truncate">
                     Noor Makeover Studio
                   </p>
                 </div>
@@ -1458,8 +1458,8 @@ export function AuthGate({
                   </button>
 
                   {/* Footer Utilities: Cookie Settings & Admin Portal */}
-                  <div className="pt-2 border-t border-[#F5A2BC]/35 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#825A6A]">
-                    <div className="flex items-center gap-2">
+                  <div className="pt-2.5 border-t border-[#F5A2BC]/35 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[11px] text-[#825A6A]">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span>Protected by Firebase Auth</span>
                       {onOpenCookieSettings && (
                         <>
@@ -1467,7 +1467,7 @@ export function AuthGate({
                           <button
                             type="button"
                             onClick={onOpenCookieSettings}
-                            className="font-subheading font-semibold text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline cursor-pointer transition-colors"
+                            className="min-h-[36px] inline-flex items-center font-subheading font-semibold text-[#825A6A] hover:text-[#E83E75] underline-offset-4 hover:underline cursor-pointer transition-colors"
                           >
                             Cookie Settings
                           </button>
@@ -1478,7 +1478,7 @@ export function AuthGate({
                       <button
                         type="button"
                         onClick={toggleAdminPortal}
-                        className="font-subheading font-bold text-[#5C3847] hover:text-[#E83E75] inline-flex items-center gap-1 cursor-pointer transition-colors"
+                        className="min-h-[36px] font-subheading font-bold text-[#5C3847] hover:text-[#E83E75] inline-flex items-center gap-1 cursor-pointer transition-colors whitespace-nowrap"
                       >
                         <ShieldCheck className="h-3.5 w-3.5 text-[#E83E75]" />
                         <span>Admin Portal</span>

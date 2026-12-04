@@ -202,18 +202,18 @@ export function CookieConsentBanner({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 24 }}
             transition={{ duration: 0.34, ease: EASE_LUXURY }}
-            className="pointer-events-none fixed inset-x-0 bottom-0 z-[65] px-3 pb-3 sm:px-6 sm:pb-5"
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-[65] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-5"
           >
-            <div className="pointer-events-auto relative mx-auto max-w-[1180px] overflow-hidden rounded-2xl border border-[#F5A2BC]/55 bg-gradient-to-br from-white/92 via-[#FFF7F4]/88 to-[#FCE1E8]/78 backdrop-blur-2xl shadow-[0_24px_60px_-18px_rgba(57,23,37,0.26),0_8px_24px_-10px_rgba(232,62,117,0.16),inset_0_1px_0_rgba(255,255,255,0.96)]">
+            <div className="pointer-events-auto relative mx-auto max-w-[1180px] overflow-hidden rounded-2xl border border-[#F5A2BC]/55 bg-gradient-to-br from-white/94 via-[#FFF7F4]/90 to-[#FCE1E8]/82 backdrop-blur-2xl shadow-[0_24px_60px_-18px_rgba(57,23,37,0.26),0_8px_24px_-10px_rgba(232,62,117,0.16),inset_0_1px_0_rgba(255,255,255,0.96)]">
               {/* Subtle luminous pink-champagne specular edge */}
               <div
                 aria-hidden="true"
                 className="noor-gradient-line h-[1.5px] w-full opacity-80"
               />
 
-              <div className="px-4 py-3.5 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5 lg:gap-6">
+              <div className="px-3.5 py-3 sm:px-6 sm:py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 lg:gap-6">
                 {/* Copy + Squircle Glass Icon */}
-                <div className="flex items-start gap-3.5 min-w-0">
+                <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
                   <span
                     aria-hidden="true"
                     className="noor-icon-squircle hidden sm:inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#E83E75] mt-0.5"
@@ -223,47 +223,46 @@ export function CookieConsentBanner({
 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                      <h2 className="font-display text-[15px] sm:text-base font-bold tracking-[-0.018em] text-[#391725]">
+                      <h2 className="font-display text-[14.5px] sm:text-base font-bold tracking-[-0.018em] text-[#391725]">
                         Your privacy, your choice
                       </h2>
                       <span className="text-[11px] font-subheading font-semibold text-[#825A6A]">
                         GDPR · {brandName}
                       </span>
                     </div>
-                    <p className="mt-1 text-[12.5px] sm:text-[13px] leading-[1.52] text-[#5C3847] max-w-[66ch]">
-                      We use essential cookies to keep your session secure and optional cookies
-                      to refine studio services and seasonal offers. You can accept all, decline
-                      optional cookies, or customize anytime.
+                    <p className="mt-0.5 sm:mt-1 text-[12px] sm:text-[13px] leading-[1.45] sm:leading-[1.52] text-[#5C3847] max-w-[66ch]">
+                      Essential cookies keep your session secure; optional cookies improve studio
+                      services and seasonal offers. Accept all, decline optional, or customize anytime.
                     </p>
                   </div>
                 </div>
 
                 {/* Equal-access GDPR Action Controls */}
-                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 sm:gap-2.5 shrink-0">
+                <div className="grid grid-cols-2 sm:flex sm:flex-nowrap items-center gap-2 sm:gap-2.5 shrink-0">
                   <button
                     type="button"
-                    onClick={onOpenPreferences}
-                    className="inline-flex min-h-[40px] sm:min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3.5 py-2 font-subheading text-xs font-bold text-[#5C3847] hover:text-[#391725] hover:bg-white/65 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
+                    onClick={handleAcceptAll}
+                    className="col-span-2 sm:col-span-1 sm:order-3 noor-cta-primary inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-4 sm:px-5 py-2 text-xs text-white whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#E83E75]" />
-                    <span>Customize</span>
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                    <span>Accept All Cookies</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleRejectOptional}
-                    className="noor-cta-secondary inline-flex min-h-[40px] sm:min-h-[42px] flex-1 sm:flex-initial items-center justify-center rounded-xl px-4 py-2 text-xs text-[#391725] whitespace-nowrap shrink-0 cursor-pointer"
+                    className="sm:order-2 noor-cta-secondary inline-flex min-h-[40px] sm:min-h-[42px] items-center justify-center rounded-xl px-3 sm:px-4 py-2 text-xs text-[#391725] whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Reject Optional
                   </button>
 
                   <button
                     type="button"
-                    onClick={handleAcceptAll}
-                    className="noor-cta-primary inline-flex min-h-[40px] sm:min-h-[42px] flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-xl px-5 py-2 text-xs text-white whitespace-nowrap shrink-0 cursor-pointer"
+                    onClick={onOpenPreferences}
+                    className="sm:order-1 inline-flex min-h-[40px] sm:min-h-[42px] items-center justify-center gap-1.5 rounded-xl px-3 sm:px-3.5 py-2 font-subheading text-xs font-bold text-[#5C3847] hover:text-[#391725] bg-white/55 sm:bg-transparent border border-[#F5A2BC]/40 sm:border-transparent hover:bg-white/65 transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <Check className="h-3.5 w-3.5 shrink-0" />
-                    <span>Accept All Cookies</span>
+                    <SlidersHorizontal className="h-3.5 w-3.5 text-[#E83E75]" />
+                    <span>Customize</span>
                   </button>
                 </div>
               </div>
@@ -297,11 +296,15 @@ export function CookieConsentBanner({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 18, scale: 0.985 }}
               transition={{ duration: 0.26, ease: EASE_LUXURY }}
-              className="relative w-full max-w-[640px] max-h-[90vh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-[#F5A2BC]/55 bg-gradient-to-b from-white/96 via-[#FFF7F4]/95 to-[#FCE1E8]/80 backdrop-blur-2xl shadow-[0_32px_80px_-20px_rgba(57,23,37,0.34),inset_0_1px_0_rgba(255,255,255,0.98)]"
+              className="relative w-full max-w-[640px] max-h-[92dvh] flex flex-col overflow-hidden rounded-t-3xl sm:rounded-2xl border border-[#F5A2BC]/55 bg-gradient-to-b from-white/96 via-[#FFF7F4]/95 to-[#FCE1E8]/80 backdrop-blur-2xl shadow-[0_32px_80px_-20px_rgba(57,23,37,0.34),inset_0_1px_0_rgba(255,255,255,0.98)]"
             >
               <div
                 aria-hidden="true"
                 className="noor-gradient-line h-[1.5px] w-full shrink-0 opacity-85"
+              />
+              <div
+                aria-hidden="true"
+                className="sm:hidden mx-auto mt-2.5 h-1 w-10 rounded-full bg-[#E9BFA2]/85 shrink-0"
               />
 
               {/* Modal Header */}
@@ -361,7 +364,7 @@ export function CookieConsentBanner({
               </div>
 
               {/* Category List (separated by subtle hairlines, no nested boxes) */}
-              <div className="flex-1 overflow-y-auto px-5 py-2 sm:px-7 divide-y divide-[#E9BFA2]/45">
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-2 sm:px-7 divide-y divide-[#E9BFA2]/45">
                 {storageWarning && (
                   <p className="py-3 text-xs text-[#825A6A]">
                     Your browser restricted persistent local storage; your choice will remain
@@ -482,7 +485,7 @@ export function CookieConsentBanner({
               </div>
 
               {/* Sticky Footer Actions */}
-              <div className="px-5 py-4 sm:px-7 border-t border-[#E9BFA2]/50 bg-white/60 backdrop-blur-md flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5 shrink-0">
+              <div className="px-4 pt-3.5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7 sm:py-4 border-t border-[#E9BFA2]/50 bg-white/75 backdrop-blur-md flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-2.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleRejectOptional}
